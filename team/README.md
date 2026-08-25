@@ -59,4 +59,3 @@ mkdir -p /tmp/sc-plugin/agents && cp .claude/agents/*.md /tmp/sc-plugin/agents/
 cp team/README.md /tmp/sc-plugin/
 (cd /tmp/sc-plugin && zip -qr ~/Desktop/sheng-ci-team.plugin .)
 ```
-
