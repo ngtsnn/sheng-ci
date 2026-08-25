@@ -1,0 +1,26 @@
+name: Mirror to GitLab
+
+on:
+  push:
+  create:
+  delete:
+  workflow_dispatch:
+
+jobs:
+  gitlab-myorg-my-project:
+    concurrency:
+      group: ${{ github.workflow }}-gitlab
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Required to fetch all history for accurate mirroring
+
+      - name: Mirror to GitLab
+        uses: yesolutions/mirror-action@master
+        with:
+          REMOTE: "https://gitlab.com/tuna179/sheng-ci.git"
+          GIT_USERNAME: tuna179
+          GIT_PASSWORD: ${{ secrets.GITLAB_PASSWORD }}
