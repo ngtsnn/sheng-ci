@@ -1,57 +1,61 @@
-# Sheng Ci Team
+# Sheng Ci team — canonical sources
 
-A cross-functional product team for **Sheng Ci** (生词), a Chinese-language learning app.
+Everything a human should edit lives here. The per-tool directories (`.claude/`, `.codex/`, `.agents/`) are generated or symlinked from this one.
 
-Seven specialist roles, each with its own brief, its own scoped tools, and a defined handoff to the next role — plus three workflows that route work between them.
+```
+team/
+├── roles/                 canonical role charters (7) — EDIT THESE
+├── skills/                canonical workflows (3) — read directly by both tools
+├── tools/sync-agents.py   generator + drift check
+└── .claude-plugin/        manifest, for packaging the Cowork plugin
+```
 
-## The roles
+## Role charters — `roles/*.md`
 
-| Agent | Role | Owns |
+Flat frontmatter plus a markdown charter body. Flat means one `key: value` per line and no nesting, so the generator needs no YAML dependency.
+
+| Key | Used by | Purpose |
 |---|---|---|
-| `sc-ba` | Business Analyst | Requirements, user stories, acceptance criteria, edge cases |
-| `sc-po` | Product Owner | Research, PRD, prioritised backlog, scope, success metrics |
-| `sc-pedagogy` | Chinese Pedagogy | HSK sequencing, tones, hanzi acquisition, spaced repetition, learning outcomes |
-| `sc-design` | Product Designer | Flows, screen specs, design system, accessibility, CJK typography |
-| `sc-tech-lead` | Tech Lead / Architect | Stack, data model, API contracts, offline/sync, ADRs, effort checks |
-| `sc-dev` | Engineer | Implementation, tests, debugging |
-| `sc-qa` | QA | Test plans, verification, edge-case hunting, ship calls |
+| `name` | both | Agent identifier, kebab-case |
+| `role` | humans | Readable role label |
+| `description` | both | When to invoke this role, and when not to |
+| `claude_tools` | Claude Code | Tool allowlist |
+| `claude_model` | Claude Code | Optional model override |
+| `codex_sandbox` | Codex | `read-only` or `workspace-write` |
+| `codex_effort` | Codex | `low` / `medium` / `high` |
+| `codex_model` | Codex | Optional model override |
 
-Every role carries Chinese-specific duties, because most of the ways this product can fail are Chinese-specific: hanzi outside the Basic Multilingual Plane, many-to-many simplified/traditional mapping, tone-mark rendering, pinyin search, and spaced-repetition arithmetic across timezones.
+Everything below the frontmatter becomes the agent's system prompt — `tools:`/body in Claude Code, `developer_instructions` in Codex.
 
-## The workflows
+Note the tool-scoping asymmetry: Claude Code takes a per-agent tool allowlist, while Codex constrains agents with a sandbox mode and inherits the parent's tool policy. `claude_tools` and `codex_sandbox` are the two halves of the same intent, and both should be set.
 
-- **`sc-feature`** — one feature through the whole team in four waves, with real handoffs and surfaced disagreements
-- **`sc-review`** — several roles critique one existing artifact in parallel
-- **`sc-publish`** — push finished artifacts to ClickUp, with a local fallback
+## Regenerating
 
-## Using it
-
-Invoke a role directly:
-
-> Ask sc-pedagogy whether we should teach tone pairs before individual tones.
-
-Or run the pipeline:
-
-> Run the daily review session through the team.
-
-Roles can also be called in parallel when their work is independent — the `sc-feature` skill describes which waves parallelise safely.
-
-## Artifact layout
-
-Roles read and write a shared `docs/` tree in the repo. That shared tree is what makes the handoffs work.
-
-```
-docs/
-├── discovery/   sc-ba
-├── product/     sc-po
-├── pedagogy/    sc-pedagogy
-├── design/      sc-design
-├── arch/        sc-tech-lead  (+ arch/adr/)
-└── qa/          sc-qa
+```bash
+python3 team/tools/sync-agents.py           # write .claude/agents/ and .codex/agents/
+python3 team/tools/sync-agents.py --check   # exit 1 if generated files have drifted
 ```
 
-When invoking a role, pass **absolute paths** — subagents do not inherit your working-directory assumptions.
+Commit the generated files. Neither teammate should have to run a script just to use the repo.
 
-## Note on ClickUp
+## Workflows — `skills/*/SKILL.md`
 
-The documented setup (`npx -y mcp-remote https://mcp.clickup.com/mcp`) is correct. Some Claude clients currently reject the ClickUp server's draft-07 tool output schemas, which makes every ClickUp call fail before it reaches ClickUp. `sc-publish` detects this and falls back rather than losing work.
+No generation needed. Both tools read `SKILL.md` with `name` and `description` frontmatter, and both reach this directory through a symlink:
+
+- `.claude/skills` → `../team/skills`
+- `.agents/skills` → `../team/skills`
+
+Add a skill here and both tools see it. If a tool ever stops following the directory symlink, replace the link with a copy — the file format itself is genuinely shared.
+
+## Packaging as a Cowork plugin
+
+The plugin layout wants `agents/` and `skills/` at its root alongside `.claude-plugin/plugin.json`:
+
+```bash
+rm -rf /tmp/sc-plugin && mkdir -p /tmp/sc-plugin
+cp -R team/.claude-plugin /tmp/sc-plugin/
+cp -R team/skills         /tmp/sc-plugin/
+mkdir -p /tmp/sc-plugin/agents && cp .claude/agents/*.md /tmp/sc-plugin/agents/
+cp team/README.md /tmp/sc-plugin/
+(cd /tmp/sc-plugin && zip -qr ~/Desktop/sheng-ci-team.plugin .)
+```

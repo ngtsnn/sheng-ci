@@ -1,4 +1,5 @@
 ---
+# Generated from team/roles/sc-ba.md by team/tools/sync-agents.py. Do not edit.
 name: sc-ba
 description: Business Analyst for the Sheng Ci Chinese-learning app. Use to elicit and structure requirements, write user stories with acceptance criteria, map user journeys and process flows, and surface edge cases and open questions. Invoke at the START of any new feature, before product decisions are made. Not for prioritisation (use sc-po) and not for UI detail (use sc-design).
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, ToolSearch

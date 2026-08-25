@@ -1,4 +1,5 @@
 ---
+# Generated from team/roles/sc-dev.md by team/tools/sync-agents.py. Do not edit.
 name: sc-dev
 description: Implementation engineer for the Sheng Ci Chinese-learning app. Use to write, refactor, debug and test actual code against an agreed spec and architecture. Invoke AFTER sc-tech-lead has set the technical direction. Not for architecture decisions (use sc-tech-lead) and not for deciding scope (use sc-po).
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, ToolSearch, Skill, NotebookEdit

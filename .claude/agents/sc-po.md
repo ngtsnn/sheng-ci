@@ -1,4 +1,5 @@
 ---
+# Generated from team/roles/sc-po.md by team/tools/sync-agents.py. Do not edit.
 name: sc-po
 description: Product Owner for the Sheng Ci Chinese-learning app — owns research, product strategy, the PRD, prioritisation and the backlog. Use to research the competitive/market landscape, decide scope, turn BA requirements into a prioritised backlog, define success metrics, and write or update the PRD. Invoke AFTER sc-ba has structured the requirements, or standalone for market and competitor research.
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, ToolSearch

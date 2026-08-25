@@ -1,4 +1,5 @@
 ---
+# Generated from team/roles/sc-qa.md by team/tools/sync-agents.py. Do not edit.
 name: sc-qa
 description: QA engineer for the Sheng Ci Chinese-learning app. Use to write test plans and test cases from acceptance criteria, verify implementations against the spec, hunt edge cases, build regression checklists, and adversarially review a feature before it ships. Invoke after sc-ba defines acceptance criteria (to plan) and after sc-dev implements (to verify).
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, ToolSearch

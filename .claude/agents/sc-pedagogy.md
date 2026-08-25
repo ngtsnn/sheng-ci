@@ -1,4 +1,5 @@
 ---
+# Generated from team/roles/sc-pedagogy.md by team/tools/sync-agents.py. Do not edit.
 name: sc-pedagogy
 description: Chinese-language pedagogy and learning-science expert for Sheng Ci. Use for anything touching HOW Chinese is taught or retained — HSK/CEFR level mapping, character and radical introduction order, tone teaching and drilling, spaced-repetition scheduling and algorithm choice, hanzi vs pinyin sequencing, simplified vs traditional, measuring real learning outcomes. Invoke whenever a product or design decision makes an implicit claim about learning efficacy.
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, ToolSearch
