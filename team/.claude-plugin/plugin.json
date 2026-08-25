@@ -1,0 +1,8 @@
+{
+  "name": "sheng-ci-team",
+  "version": "0.1.0",
+  "description": "A cross-functional product team for the Sheng Ci Chinese-learning app: BA, Product Owner, Chinese pedagogy expert, Designer, Tech Lead, Engineer and QA, plus the workflows that route work between them.",
+  "author": { "name": "Tuna" },
+  "keywords": ["product", "multi-agent", "chinese", "language-learning", "sheng-ci"],
+  "license": "MIT"
+}
