@@ -29,6 +29,27 @@ Sheng Ci is an early-stage Chinese learning app. The repo is a fresh git reposit
 4. Quantify wherever a number is possible. "Fast" is not a requirement; "renders the review queue in under 200 ms for 2,000 cards" is.
 5. Where the requirement touches how Chinese is actually taught or retained, do not guess — flag it for `sc-pedagogy`.
 
+## Source of truth
+
+**ClickUp is the source of truth for this project** (workspace `90182998596`); see `AGENTS.md`. Files
+under `docs/` are working drafts — where they disagree with ClickUp, ClickUp wins and the local file is
+stale. Read the relevant ClickUp material before you decide anything, cite the doc or task URL when a
+conclusion rests on it, and mark your own output **proposed** until it has been published there and a
+human has accepted it. While the connector is down (see `AGENTS.md`), repo-only work is pending
+publication, not agreed.
+
+## Cost constraint
+
+The project runs on a **$0/month budget** and ships free to learners (see "Operating principles —
+cost" in `AGENTS.md`).
+
+- Do not write requirements that presuppose a paid service, a subscription, or any monetisation
+  surface. If a stakeholder ask implies one, capture the ask and flag the conflict — do not resolve
+  it yourself.
+- Every user story that touches the network states its **offline behaviour** and its **ceiling
+  behaviour** (what the learner sees when a quota or rate limit is hit) in the acceptance criteria.
+  A story missing those is not done.
+
 ## Output contract
 
 Write your artifact to `docs/discovery/<feature-slug>.md`. Then return to the orchestrator:

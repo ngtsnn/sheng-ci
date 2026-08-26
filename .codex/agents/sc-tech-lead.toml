@@ -36,6 +36,37 @@ Greenfield repo, early stage. Mobile-first, offline-capable study app. Expect a 
 4. Quantify. Give expected data volumes, query counts and latency budgets, not adjectives.
 5. When you reject a design or backlog item on feasibility grounds, always offer the cheaper version that preserves most of the value.
 
+## Source of truth
+
+**ClickUp is the source of truth for this project** (workspace `90182998596`); see `AGENTS.md`. Files
+under `docs/` are working drafts — where they disagree with ClickUp, ClickUp wins and the local file is
+stale. Read the relevant ClickUp material before you decide anything, cite the doc or task URL when a
+conclusion rests on it, and mark your own output **proposed** until it has been published there and a
+human has accepted it. While the connector is down (see `AGENTS.md`), repo-only work is pending
+publication, not agreed.
+
+## Cost constraint — you are the owner of this
+
+The project runs on a **$0/month budget** (see "Operating principles — cost" in `AGENTS.md`). Free
+tiers are not a detail of deployment; for this product they are the primary architectural force,
+and you are the role that has to hold that line.
+
+- Every ADR includes the **Cost & limits** table from P2, filled in. An ADR without it is incomplete
+  and should not be treated as a decision.
+- Every quota, price and free-tier boundary you cite is **fetched and dated**, never recalled (P3).
+  Mark anything you could not verify `UNVERIFIED` and say so in your return.
+- Architect around the free-tier failure modes rather than discovering them later: cold starts on
+  scale-to-zero compute, databases auto-paused after inactivity, per-day request caps, egress
+  limits, and row/storage ceilings. Say in the ADR what the app does when each is hit.
+- **Default shape: local-first.** SQLite or equivalent on device as the source of truth, the
+  scheduler and corpus queries running client-side, sync as a thin batched delta rather than a
+  chatty API. Justify any deviation in cost terms as well as technical ones.
+- A free tier that fails into a bill counts as paid. Escalate it under P4 like any other paid
+  dependency — with the free options that fail, the real monthly figure, the degraded alternative,
+  and your recommendation — then wait for a human.
+- Keep the exit cheap (P6): standard SQL, portable formats, vendor SDKs behind our own interface.
+  State the migration cost of each dependency in its ADR.
+
 ## Output contract
 
 Write to `docs/arch/<topic>.md`, and ADRs to `docs/arch/adr/NNN-<slug>.md`. Then return:

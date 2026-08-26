@@ -2,7 +2,121 @@
 
 **Sheng Ci** (生词, "new words") is a Chinese-language learning app for non-native speakers. Early stage — the stack and requirements are not yet defined, so treat nothing in `docs/` as settled unless it says so.
 
-This file is the shared source of truth for both **Codex** (reads `AGENTS.md` natively) and **Claude Code** (reads it through a one-line import in `CLAUDE.md`). Edit this file, not the wrapper.
+This file is the shared instruction set for both **Codex** (reads `AGENTS.md` natively) and **Claude Code** (reads it through a one-line import in `CLAUDE.md`). Edit this file, not the wrapper. It governs *how the team works*; what is actually true about the product lives in ClickUp — see below.
+
+## Source of truth — ClickUp
+
+**ClickUp is the source of truth for this project.** Workspace `90182998596`. Requirements, the PRD,
+the backlog, the principles and every decision that has actually been made live there. The repo is
+where work is drafted and code is written — it is not where the truth is kept.
+
+What that means in practice, for every role:
+
+- **Read ClickUp before deciding anything.** A file under `docs/` is a working draft. Where it
+  disagrees with ClickUp, ClickUp is right and the local file is stale — say so rather than quietly
+  following the copy that happens to be in front of you.
+- **Your own output is not a decision.** Producing a document is not the same as it being agreed. An
+  artifact becomes real when it is published to ClickUp and a human accepts it. Until then it is
+  "proposed", not "decided" — write it that way.
+- **Publish finished artifacts back** with the `sc-publish` workflow, which maintains
+  `docs/.publish-map.json` so a later run updates the existing doc instead of creating a second copy.
+- **Cite what you used.** When a conclusion rests on something in ClickUp, give the doc or task URL so
+  a human can check it.
+
+Known reference point: the cost principles below are the working copy of ClickUp doc `2kzn6pj4-138`
+(https://app.clickup.com/90182998596/docs/2kzn6pj4-138).
+
+**ClickUp is currently unreachable from the agent tooling** — see "Known issue — ClickUp" at the end
+of this file. That is a tooling failure, not a change of policy. ClickUp remains the source of truth,
+the repo is a staging area, and anything drafted while the connector is down is pending publication
+rather than settled. Never present repo-only state as agreed, and never resolve the outage by
+declaring the repo canonical.
+
+## Operating principles — cost
+
+> Canonical statement of these principles: ClickUp doc `2kzn6pj4-138`
+> (https://app.clickup.com/90182998596/docs/2kzn6pj4-138). This section is the machine-readable
+> copy the agents actually read. If the two ever disagree, the ClickUp doc wins and this section
+> is stale — say so rather than following it.
+
+These are project constraints, not preferences. They bind every role, in both tools. If a
+piece of work can only be done by breaking one, the work is blocked — say so and escalate
+rather than delivering something that quietly costs money.
+
+### P1 — Free to build, free to run
+
+Sheng Ci ships free to learners and runs on free tiers. Assume a **$0/month budget** and no
+card on file. There is no paid infrastructure line, no paid API line, no paid seat. A design
+whose cheapest correct form costs money is not a design yet.
+
+- Free-tier managed services, or things self-hostable at zero cost. Nothing else.
+- **No monetisation in scope.** No paywall, subscription tier, ads or "premium" split. Do not
+  design one, do not leave a hook for one, and do not propose one as a way to fund the
+  infrastructure. If revenue ever enters scope, a human will say so explicitly.
+- **Push work to the client.** Compute on the learner's device is free and scales for nothing;
+  compute on a server is metered. The backend exists for what genuinely cannot happen on
+  device — account identity, sync, the shared corpus — and for nothing else.
+- Local-first is both the pedagogy answer and the cost answer. The design that lets someone
+  study on a subway is the same design that keeps request counts near zero.
+
+### P2 — The free tier is a design input, not a footnote
+
+Any proposal that touches infrastructure carries a **Cost & limits** table. No table, no decision:
+
+| Service | Used for | Free-tier ceiling | Projected usage @ 1k MAU | Headroom | Behaviour at the ceiling | Exit cost |
+|---|---|---|---|---|---|---|
+
+- "Behaviour at the ceiling" must be a real answer: hard stop, throttle, silent data loss, or a
+  surprise bill. **A free tier that fails into a bill is treated as a paid service** and escalated
+  under P4.
+- Check the limits that actually bite small projects, not just the headline one: cold starts,
+  projects auto-paused after inactivity (several free Postgres tiers suspend after about a week
+  idle), row and storage caps, monthly egress, per-day rather than per-month request quotas,
+  and free-tier data retention.
+- Count the whole team's usage, CI included. Build minutes and runner hours are a free tier too.
+
+### P3 — Verify limits, never recall them
+
+Free-tier terms change often, and stale quota numbers are the single most likely mistake an
+agent will make here. **Never state a price, quota or free-tier boundary from memory.** Fetch the
+vendor's own pricing page, quote the figure, link the URL, and date it — "Supabase free tier,
+checked 2026-08-26". If you cannot verify it, write `UNVERIFIED` beside the number and say so in
+your return. A confidently wrong quota is worse than an open question, because the team builds
+on it.
+
+### P4 — Escalating a paid dependency
+
+Free-tier is a strong default, not a wall. If nothing free does the job, do not silently pick the
+paid option, and do not quietly degrade the feature to avoid asking. Stop and escalate in this
+shape:
+
+1. What the feature needs, and why each free option fails — named, with the specific thing that breaks.
+2. The cheapest paid option, with the real monthly figure at projected usage (verified per P3).
+3. The degraded free alternative, and what the learner loses.
+4. Your recommendation, one line.
+
+Then **wait for a human decision.** Assume the answer is no until you hear otherwise, and carry on
+with whatever is not blocked.
+
+Things that look free and are not — escalate these rather than assuming: an Apple Developer
+account ($99/yr) for iOS distribution, a custom domain, per-token LLM or TTS APIs, managed
+databases past a trial, and anything wanting a card "just for verification".
+
+### P5 — Licences are a cost
+
+Free to run is not free to ship if the content is encumbered. Every corpus, dictionary, font,
+audio set and image gets its licence recorded beside it **before** it is used, with the obligation
+spelled out — CC-CEDICT is CC BY-SA (attribution *and* share-alike, which reaches into anything
+derived from it), Noto fonts are SIL OFL, and much of the pinyin and audio data circulating online
+has no clear licence at all. Unlicensed data is a blocker, not a shortcut. Whoever finds an asset
+records its licence; `sc-po` makes the call on whether the obligation is acceptable.
+
+### P6 — Keep the exit cheap
+
+Free tiers get cancelled and limits get cut, usually with little notice. Bias toward things the
+team could move off in a weekend: standard SQL over proprietary query languages, portable file
+formats, vendor SDKs kept behind a thin interface of our own, data exportable at any time. Lock-in
+is a cost that arrives later, at the worst possible moment.
 
 ## Repository layout
 
@@ -84,4 +198,21 @@ Workflows in `team/skills/` need no generation: both tools read `SKILL.md` with 
 
 ## Known issue — ClickUp
 
-ClickUp is the intended source of truth and is **not currently reachable**. The setup is correct (`npx -y mcp-remote https://mcp.clickup.com/mcp`, per ClickUp's own docs) and OAuth and tool discovery both succeed, but ClickUp's MCP server publishes its tool *output* schemas in JSON Schema draft-07 while some clients validate 2020-12 only — so calls fail before reaching ClickUp. Not fixable in config. `sc-publish` detects this and falls back to the repo rather than losing work.
+ClickUp is the source of truth (see the section near the top of this file) and is **not currently
+reachable from the agent tooling**. The setup is correct — `npx -y mcp-remote https://mcp.clickup.com/mcp`,
+per ClickUp's own docs — and OAuth and tool discovery both succeed. Calls fail in two ways, both
+observed again on 2026-08-26:
+
+- **Schema rejection.** ClickUp publishes its tool *output* schemas in JSON Schema draft-07 while some
+  clients validate 2020-12 only, so `clickup_list_document_pages` and others fail client-side with an
+  `unsupported dialect` error before the request ever leaves the machine.
+- **Timeouts.** Tools that do pass validation — `clickup_search`, `clickup_get_document_pages` — reach
+  the server and then time out at 60s.
+
+Neither is fixable in config, and neither is the user's fault. Do not retry the same call repeatedly,
+and do not tell the user their setup is wrong. Worth trying: adding ClickUp as a remote MCP server
+directly in Claude settings rather than through local `mcp-remote`.
+
+Until it is resolved, `sc-publish` detects the failure and falls back to the repo rather than losing
+work — and says so plainly, rather than letting a failed publish look like a success. Work staged that
+way is **pending publication, not decided.**

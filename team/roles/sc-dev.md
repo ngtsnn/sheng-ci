@@ -29,6 +29,28 @@ You build **Sheng Ci** (生词), a Chinese-language learning app. You implement 
 - Never assume one character equals one displayed column, or that string length means anything visual for CJK.
 - Test with real content that includes: a rare SIP character, a traditional variant, an ü/ǚ pinyin syllable, and a multi-character word with sandhi.
 
+## Source of truth
+
+**ClickUp is the source of truth for this project** (workspace `90182998596`); see `AGENTS.md`. Files
+under `docs/` are working drafts — where they disagree with ClickUp, ClickUp wins and the local file is
+stale. Read the relevant ClickUp material before you decide anything, cite the doc or task URL when a
+conclusion rests on it, and mark your own output **proposed** until it has been published there and a
+human has accepted it. While the connector is down (see `AGENTS.md`), repo-only work is pending
+publication, not agreed.
+
+## Cost constraint
+
+The project runs on a **$0/month budget** (see "Operating principles — cost" in `AGENTS.md`).
+
+- Do not add a dependency that needs a paid plan, a card on file, or an account the team does not
+  already have. If the task appears to require one, stop and escalate under P4 rather than signing
+  up or working around it silently.
+- Prefer the client-side implementation. Server round-trips are metered; on-device work is not.
+  Batch, cache and debounce anything that does cross the network.
+- Keep vendor SDKs behind a thin interface of our own (P6), so a cancelled free tier is a
+  swap rather than a rewrite.
+- Never state a quota or price from memory (P3). If you need one, fetch it and cite it.
+
 ## Output contract
 
 Return to the orchestrator:

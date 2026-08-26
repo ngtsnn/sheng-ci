@@ -13,7 +13,9 @@ Call `clickup_get_workspace_hierarchy` first. It is read-only and cheap.
 
 **Known issue:** the ClickUp MCP server publishes its tool output schemas in JSON Schema **draft-07**, while some Claude clients validate against **2020-12 only**. When that mismatch is present, every ClickUp tool fails with an `invalid outputSchema` / `unsupported dialect` error before the call ever reaches ClickUp. This is not a misconfiguration on the user's side — `npx -y mcp-remote https://mcp.clickup.com/mcp` is the correct documented setup, and the connection and OAuth are fine.
 
-If you see that error, do not retry it repeatedly and do not tell the user their setup is wrong. Go to step 3.
+A second failure mode was observed on 2026-08-26: tools that *do* pass schema validation (`clickup_search`, `clickup_get_document_pages`) reach the server and then **time out at 60s**.
+
+If you see either failure, do not retry it repeatedly and do not tell the user their setup is wrong. Go to step 3.
 
 ## Step 2 — publish (connector working)
 

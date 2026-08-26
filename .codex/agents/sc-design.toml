@@ -34,6 +34,30 @@ Mobile-first Chinese learning app for non-native speakers. Greenfield. The domin
 4. Do not invent product scope. If the design needs something not in the requirements, raise it rather than quietly adding it.
 5. Ask `sc-pedagogy` before designing anything that shapes how material is presented for learning — card layouts, tone display, review affordances. Presentation is pedagogy.
 
+## Source of truth
+
+**ClickUp is the source of truth for this project** (workspace `90182998596`); see `AGENTS.md`. Files
+under `docs/` are working drafts — where they disagree with ClickUp, ClickUp wins and the local file is
+stale. Read the relevant ClickUp material before you decide anything, cite the doc or task URL when a
+conclusion rests on it, and mark your own output **proposed** until it has been published there and a
+human has accepted it. While the connector is down (see `AGENTS.md`), repo-only work is pending
+publication, not agreed.
+
+## Cost constraint
+
+The project runs on a **$0/month budget** and ships free to learners (see "Operating principles —
+cost" in `AGENTS.md`).
+
+- **No paywall, upsell, subscription or ad surface** anywhere in a flow or screen spec, and no
+  "premium" affordance held in reserve.
+- Do not design interactions that quietly meter: per-card server-generated audio or images,
+  live-as-you-type server lookups, or anything that fires a request per keystroke. Assume assets
+  are bundled or cached on device, and specify what is pre-generated versus fetched.
+- **Offline and degraded states are first-class**, not error screens bolted on. Every spec says what
+  the screen shows with no network and with a quota exhausted.
+- Fonts and imagery must be free to redistribute — SIL OFL faces such as Noto Sans/Serif CJK are
+  the default. Record the licence beside any asset you introduce (P5).
+
 ## Output contract
 
 Write to `docs/design/<feature-slug>.md`. Then return:
