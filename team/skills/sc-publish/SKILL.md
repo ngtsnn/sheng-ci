@@ -11,11 +11,11 @@ The team's source of truth is **ClickUp**, in the Sheng Ci workspace. This skill
 
 Call `clickup_get_workspace_hierarchy` first. It is read-only and cheap.
 
-**Known issue:** the ClickUp MCP server publishes its tool output schemas in JSON Schema **draft-07**, while some Claude clients validate against **2020-12 only**. When that mismatch is present, every ClickUp tool fails with an `invalid outputSchema` / `unsupported dialect` error before the call ever reaches ClickUp. This is not a misconfiguration on the user's side — `npx -y mcp-remote https://mcp.clickup.com/mcp` is the correct documented setup, and the connection and OAuth are fine.
+**Resolved 2026-08-28 — expect ClickUp to work.** Doc reads, search, doc writes and task writes are all confirmed working. Do **not** pre-emptively fall back to the repo.
 
-A second failure mode was observed on 2026-08-26: tools that *do* pass schema validation (`clickup_search`, `clickup_get_document_pages`) reach the server and then **time out at 60s**.
+Historical context, in case the symptom returns: a client-side validator regression in Claude ([claude-code#86142](https://github.com/anthropics/claude-code/issues/86142)) rejected any tool declaring `outputSchema` in JSON Schema draft-07, failing **before dispatch** so the call never reached ClickUp. It was not a misconfiguration and not a timeout — the earlier "times out at 60s" note in this file was a misdiagnosis. The fix is `~/.local/bin/mcp-schema-shim.js`, a stdio proxy that strips `outputSchema` from `tools/list`; it is wired into the desktop config's `clickup` entry.
 
-If you see either failure, do not retry it repeatedly and do not tell the user their setup is wrong. Go to step 3.
+If you see `invalid outputSchema` / `unsupported dialect` again, the shim is missing or its path is wrong (`~` does not expand in `claude_desktop_config.json` — the path must be absolute). Say so specifically rather than declaring ClickUp unreachable, do not retry the same call repeatedly, and do not tell the user their setup is wrong. Only then go to step 3.
 
 ## Step 2 — publish (connector working)
 

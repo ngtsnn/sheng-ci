@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Expo's monorepo guide: isolated installs work from SDK 54, but hoisted is the
+# recommended fallback when Metro or native tooling misbehaves. Start hoisted —
+# it matches how the app resolved dependencies under npm.
+nodeLinker: hoisted
+
+# pnpm refuses to run dependency install scripts unless approved here.
+# unrs-resolver: native resolver behind eslint-plugin-import (eslint-config-expo / eslint-config-next).
+allowBuilds:
+  unrs-resolver: true

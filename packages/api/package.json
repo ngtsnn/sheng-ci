@@ -1,0 +1,23 @@
+{
+  "name": "@sheng-ci/api",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.0.0",
+    "axios": "^1.0.0"
+  },
+  "devDependencies": {
+    "@sheng-ci/tsconfig": "workspace:*",
+    "@tanstack/react-query": "^5.102.8",
+    "axios": "^1.20.0",
+    "typescript": "~6.0.3"
+  }
+}

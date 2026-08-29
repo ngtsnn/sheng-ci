@@ -56,6 +56,13 @@ whose cheapest correct form costs money is not a design yet.
 - **Push work to the client.** Compute on the learner's device is free and scales for nothing;
   compute on a server is metered. The backend exists for what genuinely cannot happen on
   device — account identity, sync, the shared corpus — and for nothing else.
+- **Nothing on the keystroke path touches the network.** *(ADR-002, 2026-08-28.)* The dictionary
+  search index — hanzi, pinyin toned/toneless/numbered, Hán-Việt, Vietnamese definitions — is
+  always on-device. Search-as-you-type fires a query per keystroke; locally that is sub-5ms, over
+  mobile data 100–500ms, and it is what makes a metered query API unaffordable. A **server lookup
+  for the long tail** (entries outside the downloaded corpus) is a different thing and **is
+  allowed** — one query per miss, public and anonymous, no account. Bundle HSK 3.0; download the
+  rest on demand.
 - Local-first is both the pedagogy answer and the cost answer. The design that lets someone
   study on a subway is the same design that keeps request counts near zero.
 
@@ -123,6 +130,16 @@ is a cost that arrives later, at the worst possible moment.
 ```
 AGENTS.md              this file — shared project instructions
 CLAUDE.md              one-line import of this file, plus Claude-only notes
+README.md              how to install and run the monorepo
+pnpm-workspace.yaml    pnpm workspaces: apps/* and packages/*
+apps/
+  mobile/              Expo app (React Native + expo-router) — its own package.json, app.json, metro config
+  web/                 Next.js app — backend route handlers and web surface
+packages/              shared code with NO react-native or expo-* imports
+  theme/               @sheng-ci/theme    design tokens, AppThemeProvider, useAppTheme
+  i18n/                @sheng-ci/i18n     locales, createI18n, resolveLanguage
+  api/                 @sheng-ci/api      createApiClient (axios), createQueryClient (TanStack Query)
+  tsconfig/            @sheng-ci/tsconfig shared tsconfig bases
 docs/                  team artifacts, one directory per role (tool-agnostic)
 team/
   roles/               CANONICAL role charters — edit these
@@ -196,23 +213,38 @@ python3 team/tools/sync-agents.py
 
 Workflows in `team/skills/` need no generation: both tools read `SKILL.md` with `name` and `description` frontmatter, and reach the same real directory through a symlink.
 
-## Known issue — ClickUp
+## ClickUp connectivity — RESOLVED 2026-08-28
 
-ClickUp is the source of truth (see the section near the top of this file) and is **not currently
-reachable from the agent tooling**. The setup is correct — `npx -y mcp-remote https://mcp.clickup.com/mcp`,
-per ClickUp's own docs — and OAuth and tool discovery both succeed. Calls fail in two ways, both
-observed again on 2026-08-26:
+**This section previously said ClickUp was unreachable and not fixable. That is no longer true, and
+the old diagnosis was wrong.** Do not treat ClickUp as unavailable, and do not fall back to the
+repo without trying it.
 
-- **Schema rejection.** ClickUp publishes its tool *output* schemas in JSON Schema draft-07 while some
-  clients validate 2020-12 only, so `clickup_list_document_pages` and others fail client-side with an
-  `unsupported dialect` error before the request ever leaves the machine.
-- **Timeouts.** Tools that do pass validation — `clickup_search`, `clickup_get_document_pages` — reach
-  the server and then time out at 60s.
+**What it actually was:** a **client-side validator regression in Claude**
+([claude-code#86142](https://github.com/anthropics/claude-code/issues/86142)) that rejected any tool
+declaring its `outputSchema` in JSON Schema draft-07, introduced between 2026-08-04 and 2026-08-12.
+It reproduced on plain local stdio servers with no `mcp-remote` anywhere in the path, which rules
+out the old "wrong route for the plan" theory entirely. Upstream cause: `zod-to-json-schema`, used
+by every v1-era SDK server, stamps draft-07 on everything
+([typescript-sdk#2532](https://github.com/modelcontextprotocol/typescript-sdk/issues/2532)).
+The rejection happened **before dispatch**, so no blocked call ever reached ClickUp and there were
+never any partial writes. `clickup_get_task` kept working throughout — because it declares no
+`outputSchema`, which was the tell.
 
-Neither is fixable in config, and neither is the user's fault. Do not retry the same call repeatedly,
-and do not tell the user their setup is wrong. Worth trying: adding ClickUp as a remote MCP server
-directly in Claude settings rather than through local `mcp-remote`.
+**The fix, installed and verified 2026-08-28:** `~/.local/bin/mcp-schema-shim.js`, a small stdio
+proxy that strips `outputSchema` from `tools/list` responses. A tool with no output schema has
+nothing to validate. The desktop config entry is:
 
-Until it is resolved, `sc-publish` detects the failure and falls back to the repo rather than losing
-work — and says so plainly, rather than letting a failed publish look like a success. Work staged that
-way is **pending publication, not decided.**
+```json
+"clickup": {
+  "command": "node",
+  "args": ["/Users/<you>/.local/bin/mcp-schema-shim.js",
+           "npx", "-y", "mcp-remote", "https://mcp.clickup.com/mcp"]
+}
+```
+
+Note the **absolute path** — `~` is not expanded in `claude_desktop_config.json`, because args go
+straight to the process with no shell. The same shim rescues any other server that breaks this way.
+
+Doc reads, search, doc writes and task writes are all confirmed working. `sc-publish` should
+publish to ClickUp normally; its repo fallback is for genuine outages only, and work staged that
+way remains **pending publication, not decided.**

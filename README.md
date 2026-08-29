@@ -1,56 +1,63 @@
-# Welcome to your Expo app 👋
+# Sheng Ci
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Sheng Ci** (生词, "new words") — a Chinese-language learning app for non-native speakers.
+
+pnpm monorepo: two apps, shared packages.
+
+```
+apps/
+  mobile/     Expo (React Native + expo-router) — iOS / Android / web
+  web/        Next.js — backend (route handlers) and web surface
+packages/
+  theme/      @sheng-ci/theme    design tokens, AppThemeProvider, useAppTheme
+  i18n/       @sheng-ci/i18n     locales + createI18n / resolveLanguage
+  api/        @sheng-ci/api      createApiClient (axios) + createQueryClient (TanStack Query)
+  tsconfig/   @sheng-ci/tsconfig shared tsconfig bases
+```
+
+Shared packages contain only code with no `react-native` or `expo-*` import. Anything
+platform-specific (device locale, env vars, navigation) is injected by the app that owns it.
 
 ## Get started
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
 ```bash
-npm run reset-project
+pnpm install
+
+pnpm mobile          # expo start        (or: pnpm mobile:ios / pnpm mobile:android)
+pnpm web             # next dev on http://localhost:3000
+
+pnpm typecheck       # tsc --noEmit in every workspace
+pnpm lint
+pnpm build           # every workspace's `build` (web: next build; mobile: expo export for ios+android)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Building
 
-### Other setup steps
+| Command | What it produces | Needs |
+|---|---|---|
+| `pnpm web:build` | `apps/web/.next` — Next.js production build | Node only |
+| `pnpm mobile:build` | `apps/mobile/dist` — Hermes JS bundles + assets for iOS and Android (`expo export`). This is the artifact for OTA updates and the CI smoke test that Metro can bundle the monorepo. | Node only |
+| `pnpm --filter @sheng-ci/mobile build:web` | `apps/mobile/dist` — static web export | **Currently fails**: `NativeTabs` in `src/app/_layout.tsx` renders SF Symbols, which has no web implementation (`expo-font.renderToImageAsync`). Needs a web-specific layout before the RN web target is usable. |
+| `pnpm --filter @sheng-ci/mobile expo:prebuild` | `apps/mobile/ios`, `apps/mobile/android` (gitignored) native projects | Node; CocoaPods for iOS |
+| `pnpm --filter @sheng-ci/mobile build:ios` | Release build on a simulator/device (`expo run:ios`) | Xcode |
+| `pnpm --filter @sheng-ci/mobile build:android` | Release build on an emulator/device (`expo run:android`) | Android SDK |
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Installable, distributable binaries (`.ipa`, `.aab`) are **not set up**. The two routes are EAS Build
+(cloud, needs an Expo account; free-tier limits must be verified before relying on it) or running
+`prebuild` + the native toolchain on a CI runner. Either way iOS distribution needs an Apple Developer
+account ($99/yr), which is a paid dependency to escalate under AGENTS.md P4 — not a config change.
 
-## Learn more
+Run a single workspace directly with `pnpm --filter @sheng-ci/mobile <script>`.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Adding shared code
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Create `packages/<name>/` with a `package.json` named `@sheng-ci/<name>`, `"main": "./src/index.ts"`,
+   and a `tsconfig.json` extending `@sheng-ci/tsconfig/react-library.json`.
+2. Declare `react` (and any other framework) as a **peerDependency** — the app supplies the copy.
+3. Add `"@sheng-ci/<name>": "workspace:*"` to each consuming app, and to `transpilePackages`
+   in `apps/web/next.config.ts` (Metro reads TS source directly; Next needs to be told).
 
-## Join the community
+## Team
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+How the agent team works, the cost principles, and the ClickUp source of truth are in
+[AGENTS.md](AGENTS.md). Team artifacts live under [docs/](docs/README.md).

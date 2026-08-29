@@ -35,10 +35,15 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+next-env.d.ts
+
+# Next.js
+.next/
+out/
 
 example
 
 # generated native folders
-/ios
-/android
+apps/mobile/ios/
+apps/mobile/android/
 node_modules
