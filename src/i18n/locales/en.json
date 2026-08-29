@@ -1,0 +1,19 @@
+{
+  "home": {
+    "title": "Home",
+    "subtitle": "Base app shell is ready.",
+    "cardTitle": "Expo foundation",
+    "cardDescription": "Navigation, theme tokens, API cache, and i18n are wired.",
+    "stack": "Expo Router + Native Tabs + Axios + TanStack Query + HeroUI-inspired tokens.",
+    "primaryAction": "Start building"
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "A simple profile tab scaffold.",
+    "accountTitle": "Account",
+    "accountDescription": "This screen is ready for auth and user data.",
+    "displayNameLabel": "Display name",
+    "displayName": "Guest user",
+    "secondaryAction": "Settings"
+  }
+}

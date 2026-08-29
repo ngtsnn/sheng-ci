@@ -1,0 +1,19 @@
+{
+  "home": {
+    "title": "Trang chủ",
+    "subtitle": "Bộ khung app cơ bản đã sẵn sàng.",
+    "cardTitle": "Nền tảng Expo",
+    "cardDescription": "Navigation, theme tokens, API cache và i18n đã được nối sẵn.",
+    "stack": "Expo Router + Native Tabs + Axios + TanStack Query + token lấy cảm hứng từ HeroUI.",
+    "primaryAction": "Bắt đầu xây"
+  },
+  "profile": {
+    "title": "Hồ sơ",
+    "subtitle": "Scaffold đơn giản cho tab hồ sơ.",
+    "accountTitle": "Tài khoản",
+    "accountDescription": "Màn hình này đã sẵn sàng để nối auth và user data.",
+    "displayNameLabel": "Tên hiển thị",
+    "displayName": "Người dùng khách",
+    "secondaryAction": "Cài đặt"
+  }
+}
