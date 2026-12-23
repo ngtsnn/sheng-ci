@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - packages/*
+  - scripts/corpus
 
 # Expo's monorepo guide: isolated installs work from SDK 54, but hoisted is the
 # recommended fallback when Metro or native tooling misbehaves. Start hoisted —

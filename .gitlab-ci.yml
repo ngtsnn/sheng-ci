@@ -1,0 +1,116 @@
+# GitLab CI for Sheng Ci — Supabase keep-alive watchdog & manual migrations.
+#
+# GitHub mirrors pushes automatically to GitLab via `.github/workflows/mirror.yaml`.
+# To avoid racing GitHub Actions or burning free GitLab CI minutes on every mirrored
+# push, this pipeline runs ONLY on schedules and explicit manual/web triggers.
+#
+# Required protected GitLab CI/CD variables (Settings -> CI/CD -> Variables):
+#   - SUPABASE_URL              (e.g. https://<project-ref>.supabase.co)
+#   - SUPABASE_SERVICE_ROLE_KEY (masked + protected; used only by watchdog job)
+#   - SUPABASE_DB_URL           (masked + protected; Postgres URI for manual migrations)
+#   - SUPABASE_ACCESS_TOKEN     (masked + protected; optional — see egress note below)
+#
+# Recommended GitLab schedule (Build -> Pipeline schedules):
+#   Cron: `0 3 * * 1,4` (twice weekly, UTC) to prevent free-tier inactivity pausing.
+#   Verify current free-tier DB cap, egress cap & pause policy at https://supabase.com/pricing
+#   (operational thresholds: DB 80% of 500 MB decimal = 400,000,000 bytes;
+#    egress 60% of 5 GB/mo = 3 GB/mo per ADR-003).
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - when: never
+
+stages:
+  - watchdog
+  - migrate
+
+# Egress monitoring (ADR-003 threshold: 60% of 5 GB/mo = 3 GB/mo):
+#   This watchdog currently checks `db_size_bytes` and prunes `search_analytics` rows
+#   older than 90 days via `watchdog_stats()`.
+#   Once the Supabase project ref is provisioned, optionally add a Management API check
+#   using `SUPABASE_ACCESS_TOKEN` against the project's usage/analytics endpoint to warn
+#   when monthly egress reaches >= 60% of 5 GB.
+supabase-keepalive-watchdog:
+  stage: watchdog
+  image: alpine:3.20
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+      when: manual
+      allow_failure: false
+  variables:
+    # 80% of 500 MB (decimal) free-tier DB limit — stricter than 400 MiB for early warning.
+    DB_SIZE_WARN_BYTES: "400000000"
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - |
+      set -eu
+      if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]; then
+        echo "ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set in protected CI variables."
+        exit 1
+      fi
+
+      ENDPOINT="${SUPABASE_URL%/}/rest/v1/rpc/watchdog_stats"
+      RESPONSE_FILE="$(mktemp)"
+      trap 'rm -f "$RESPONSE_FILE"' EXIT
+
+      HTTP_CODE="$(curl -sS -o "$RESPONSE_FILE" -w "%{http_code}" \
+        -X POST "$ENDPOINT" \
+        -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+        -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+        -H "Content-Type: application/json" \
+        -d '{}')"
+
+      if [ "$HTTP_CODE" -ne 200 ]; then
+        echo "ERROR: watchdog_stats returned HTTP ${HTTP_CODE}"
+        cat "$RESPONSE_FILE"
+        exit 1
+      fi
+
+      OK="$(jq -r '.ok // false' "$RESPONSE_FILE")"
+      if [ "$OK" != "true" ]; then
+        echo "ERROR: watchdog_stats did not return ok=true"
+        cat "$RESPONSE_FILE"
+        exit 1
+      fi
+
+      DB_SIZE_BYTES="$(jq -r '.db_size_bytes // 0' "$RESPONSE_FILE")"
+      ENTRY_COUNT="$(jq -r '.entry_count // 0' "$RESPONSE_FILE")"
+      VERIFIED_COUNT="$(jq -r '.verified_count // 0' "$RESPONSE_FILE")"
+      CHAR_COUNT="$(jq -r '.character_count // 0' "$RESPONSE_FILE")"
+      OPEN_REPORTS="$(jq -r '.open_reports_count // 0' "$RESPONSE_FILE")"
+      ANALYTICS_24H="$(jq -r '.analytics_rows_24h // 0' "$RESPONSE_FILE")"
+      PRUNED_ANALYTICS="$(jq -r '.pruned_analytics_rows // 0' "$RESPONSE_FILE")"
+
+      echo "Supabase watchdog OK:"
+      echo "  entries=${ENTRY_COUNT} verified=${VERIFIED_COUNT} characters=${CHAR_COUNT}"
+      echo "  open_reports=${OPEN_REPORTS} analytics_24h=${ANALYTICS_24H} pruned_analytics=${PRUNED_ANALYTICS}"
+      echo "  db_size_bytes=${DB_SIZE_BYTES} threshold_bytes=${DB_SIZE_WARN_BYTES}"
+
+      if [ "$DB_SIZE_BYTES" -ge "$DB_SIZE_WARN_BYTES" ]; then
+        echo "ALERT: Database size (${DB_SIZE_BYTES} bytes) reached >= 80% of 500 MB free-tier ceiling!"
+        exit 1
+      fi
+
+supabase-migrate:
+  stage: migrate
+  image: node:20-alpine
+  environment:
+    name: production
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"
+      when: manual
+      allow_failure: true
+  script:
+    - |
+      set -eu
+      if [ -z "${SUPABASE_DB_URL:-}" ]; then
+        echo "ERROR: SUPABASE_DB_URL must be set in protected CI variables."
+        exit 1
+      fi
+      # Pinned Supabase CLI version; bump deliberately after checking release notes.
+      # SUPABASE_ACCESS_TOKEN is optional when pushing directly with --db-url.
+      npx --yes supabase@2.20.5 db push --db-url "$SUPABASE_DB_URL" --yes
