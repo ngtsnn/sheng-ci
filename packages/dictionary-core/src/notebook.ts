@@ -129,15 +129,16 @@ export function importNotebookFromJson(raw: string): {
 }
 
 function escapeCsvCell(value: string): string {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   if (
-    value.includes(",") ||
-    value.includes('"') ||
-    value.includes("\n") ||
-    value.includes("\r")
+    safe.includes(",") ||
+    safe.includes('"') ||
+    safe.includes("\n") ||
+    safe.includes("\r")
   ) {
-    return `"${value.replace(/"/g, '""')}"`;
+    return `"${safe.replace(/"/g, '""')}"`;
   }
-  return value;
+  return safe;
 }
 
 export function exportNotebookToCsv(items: NotebookItem[]): string {
@@ -287,7 +288,7 @@ export function importNotebookFromCsv(raw: string): {
 
     if (hskRaw.length > 0) {
       const parsed = Number(hskRaw);
-      if (!Number.isFinite(parsed)) {
+      if (!Number.isInteger(parsed) || parsed < 1 || parsed > 9) {
         errors.push(`Row ${r}: invalid hskLevel "${hskRaw}".`);
         continue;
       }
@@ -296,6 +297,14 @@ export function importNotebookFromCsv(raw: string): {
 
     if (!entryId || !savedAt || !updatedAt) {
       errors.push(`Row ${r}: missing entryId, savedAt, or updatedAt.`);
+      continue;
+    }
+
+    if (
+      !Number.isFinite(Date.parse(savedAt)) ||
+      !Number.isFinite(Date.parse(updatedAt))
+    ) {
+      errors.push(`Row ${r}: invalid timestamp in savedAt or updatedAt.`);
       continue;
     }
 

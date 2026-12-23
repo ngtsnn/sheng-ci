@@ -115,4 +115,43 @@ describe("notebook export/import/merge", () => {
     expect(parsed.items).toEqual([]);
     expect(parsed.errors.some((e) => e.includes("simplified"))).toBe(true);
   });
+
+  it("prefixes CSV cells vulnerable to formula injection with a single quote", () => {
+    const dangerous: NotebookItem[] = [
+      {
+        ...SAMPLE_ITEMS[0]!,
+        note: "=SUM(A1)",
+        shortDefinitionVi: "+1+1",
+        hanViet: "-cmd",
+        pinyinToned: "@evil",
+      },
+      {
+        ...SAMPLE_ITEMS[1]!,
+        note: "\tleading-tab",
+        shortDefinitionVi: "\rleading-cr",
+      },
+    ];
+    const csv = exportNotebookToCsv(dangerous);
+    expect(csv).toContain("'=SUM(A1)");
+    expect(csv).toContain("'+1+1");
+    expect(csv).toContain("'-cmd");
+    expect(csv).toContain("'@evil");
+    expect(csv).toContain("'\tleading-tab");
+    expect(csv).toContain("\"\'\rleading-cr\"");
+  });
+
+  it("rejects CSV rows with invalid hskLevel or invalid timestamps", () => {
+    const csv = [
+      "entryId,simplified,traditional,pinyinToned,hanViet,shortDefinitionVi,hskLevel,note,savedAt,updatedAt",
+      "ok|ok|ok,好,好,hǎo,HẢO,tốt,1,,2026-08-28T01:00:00.000Z,2026-08-28T02:00:00.000Z",
+      "bad-hsk-zero|a|a,a,a,a,a,a,0,,2026-08-28T01:00:00.000Z,2026-08-28T02:00:00.000Z",
+      "bad-hsk-high|a|a,a,a,a,a,a,10,,2026-08-28T01:00:00.000Z,2026-08-28T02:00:00.000Z",
+      "bad-hsk-float|a|a,a,a,a,a,a,1.5,,2026-08-28T01:00:00.000Z,2026-08-28T02:00:00.000Z",
+      "bad-ts|a|a,a,a,a,a,a,2,,not-a-date,2026-08-28T02:00:00.000Z",
+    ].join("\n");
+    const parsed = importNotebookFromCsv(csv);
+    expect(parsed.items).toHaveLength(1);
+    expect(parsed.items[0]?.entryId).toBe("ok|ok|ok");
+    expect(parsed.errors).toHaveLength(4);
+  });
 });
