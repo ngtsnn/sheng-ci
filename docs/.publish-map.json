@@ -1,0 +1,44 @@
+{
+  "workspace_id": "90182998596",
+  "updated_at": "2026-12-23",
+  "entries": {
+    "docs/arch/adr/003-pwa-pivot.md": {
+      "doc_id": "2kzn6pj4-158",
+      "page_id": "2kzn6pj4-238",
+      "name": "ADR-003 — PWA pivot: platform, client stack, data path and delivery",
+      "url": "https://app.clickup.com/90182998596/docs/2kzn6pj4-158/2kzn6pj4-238",
+      "status": "accepted"
+    },
+    "docs/arch/epic-1-dictionary-spec.md": {
+      "doc_id": "2kzn6pj4-158",
+      "page_id": "2kzn6pj4-258",
+      "name": "Epic 1 — Dictionary Technical Spec (Canonical)",
+      "url": "https://app.clickup.com/90182998596/docs/2kzn6pj4-158/2kzn6pj4-258",
+      "status": "accepted"
+    },
+    "AGENTS.md#operating-principles-cost": {
+      "doc_id": "2kzn6pj4-138",
+      "page_id": "2kzn6pj4-38",
+      "name": "00 — Product principles & constraints",
+      "url": "https://app.clickup.com/90182998596/docs/2kzn6pj4-138/2kzn6pj4-38",
+      "status": "accepted"
+    }
+  },
+  "reference_pages": {
+    "page_03_infrastructure": {
+      "doc_id": "2kzn6pj4-138",
+      "page_id": "2kzn6pj4-98",
+      "name": "03 — Infrastructure & free-tier architecture",
+      "url": "https://app.clickup.com/90182998596/docs/2kzn6pj4-138/2kzn6pj4-98"
+    },
+    "adr_002_dictionary_search": {
+      "doc_id": "2kzn6pj4-158",
+      "page_id": "2kzn6pj4-218",
+      "name": "ADR-002 — Dictionary search architecture and corpus strategy",
+      "url": "https://app.clickup.com/90182998596/docs/2kzn6pj4-158/2kzn6pj4-218"
+    }
+  },
+  "pending_publication": [
+    "docs/arch/corpus-licences.md"
+  ]
+}

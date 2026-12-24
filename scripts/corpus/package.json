@@ -1,0 +1,22 @@
+{
+  "name": "@sheng-ci/corpus-scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline ETL and idempotent Supabase seeder for the Sheng Ci dictionary corpus.",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:corpus": "tsx build-corpus.ts",
+    "seed": "tsx seed-supabase.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "~6.0.3",
+    "vitest": "^3.0.0"
+  }
+}

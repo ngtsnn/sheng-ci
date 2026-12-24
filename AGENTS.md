@@ -24,13 +24,8 @@ What that means in practice, for every role:
   a human can check it.
 
 Known reference point: the cost principles below are the working copy of ClickUp doc `2kzn6pj4-138`
-(https://app.clickup.com/90182998596/docs/2kzn6pj4-138).
-
-**ClickUp is currently unreachable from the agent tooling** — see "Known issue — ClickUp" at the end
-of this file. That is a tooling failure, not a change of policy. ClickUp remains the source of truth,
-the repo is a staging area, and anything drafted while the connector is down is pending publication
-rather than settled. Never present repo-only state as agreed, and never resolve the outage by
-declaring the repo canonical.
+(https://app.clickup.com/90182998596/docs/2kzn6pj4-138). **ADR-003 (PWA pivot) is ACCEPTED as of
+2026-12-23** (ClickUp `2kzn6pj4-158` / `2kzn6pj4-238`, mirrored at `docs/arch/adr/003-pwa-pivot.md`).
 
 ## Operating principles — cost
 
@@ -56,13 +51,15 @@ whose cheapest correct form costs money is not a design yet.
 - **Push work to the client.** Compute on the learner's device is free and scales for nothing;
   compute on a server is metered. The backend exists for what genuinely cannot happen on
   device — account identity, sync, the shared corpus — and for nothing else.
-- **Nothing on the keystroke path touches the network.** *(ADR-002, 2026-08-28.)* The dictionary
-  search index — hanzi, pinyin toned/toneless/numbered, Hán-Việt, Vietnamese definitions — is
-  always on-device. Search-as-you-type fires a query per keystroke; locally that is sub-5ms, over
-  mobile data 100–500ms, and it is what makes a metered query API unaffordable. A **server lookup
-  for the long tail** (entries outside the downloaded corpus) is a different thing and **is
-  allowed** — one query per miss, public and anonymous, no account. Bundle HSK 3.0; download the
-  rest on demand.
+- **Nothing on the keystroke path touches the network.** *(ADR-002, 2026-08-28; **time-boxed Epic 1
+  exception accepted under ADR-003, 2026-12-23**.)* Long-term target: the dictionary search index
+  — hanzi, pinyin toned/toneless/numbered, Hán-Việt, Vietnamese definitions — runs on-device
+  (IndexedDB + R2 shards, returning in **Epic 1.5**). **For Epic 1 only**, search is server-only
+  via Supabase Free Postgres RPC (`search_dictionary`) with a **1-char minimum for CJK hanzi**
+  (`\p{Script=Han}`), **2-char minimum for Latin/pinyin/Vietnamese**, **300 ms debounce**, and
+  `AbortController` cancellation. Local Sổ tay (notebook), search history, and app shell remain
+  offline. Anonymous server-side search analytics retain only `query_norm`, `query_kind`,
+  `result_count`, `created_at` (zero user id, session id, or IP).
 - Local-first is both the pedagogy answer and the cost answer. The design that lets someone
   study on a subway is the same design that keeps request counts near zero.
 
@@ -133,13 +130,18 @@ CLAUDE.md              one-line import of this file, plus Claude-only notes
 README.md              how to install and run the monorepo
 pnpm-workspace.yaml    pnpm workspaces: apps/* and packages/*
 apps/
-  mobile/              Expo app (React Native + expo-router) — its own package.json, app.json, metro config
-  web/                 Next.js app — backend route handlers and web surface
+  web/                 Vite + React 19 + TypeScript SPA PWA (Cloudflare Pages, vite-plugin-pwa,
+                       React Router v7, TanStack Query, @supabase/supabase-js, Tailwind CSS v4 +
+                       shadcn/ui Radix primitives + Lucide icons; Penpot retired to reference-only)
+  mobile/              Expo app (React Native + heroui-native) — PARKED as-is per ADR-003 (2026-12-23)
 packages/              shared code with NO react-native or expo-* imports
-  theme/               @sheng-ci/theme    design tokens, AppThemeProvider, useAppTheme
-  i18n/                @sheng-ci/i18n     locales, createI18n, resolveLanguage
-  api/                 @sheng-ci/api      createApiClient (axios), createQueryClient (TanStack Query)
-  tsconfig/            @sheng-ci/tsconfig shared tsconfig bases
+  dictionary-core/     @sheng-ci/dictionary-core  normalization, identity, query guard, types, fixtures
+  theme/               @sheng-ci/theme            design tokens (D7/D8), AppThemeProvider, useAppTheme
+  i18n/                @sheng-ci/i18n             locales, createI18n, resolveLanguage
+  api/                 @sheng-ci/api              createApiClient (axios), createQueryClient (not on Epic 1 Supabase search path)
+  tsconfig/            @sheng-ci/tsconfig         shared tsconfig bases
+supabase/              Postgres SQL migrations, RLS policies, RPCs (search_dictionary, health_ping)
+scripts/corpus/        Corpus ETL (CC-CEDICT, CVDICT, Unihan, HSK 3.0, hanzi-writer-data, overrides)
 docs/                  team artifacts, one directory per role (tool-agnostic)
 team/
   roles/               CANONICAL role charters — edit these
@@ -163,7 +165,7 @@ Seven specialist roles. Each has a charter, a defined scope, and a handoff to th
 | `sc-ba` | Requirements, user stories, acceptance criteria, edge cases |
 | `sc-po` | Research, PRD, prioritised backlog, scope, success metrics |
 | `sc-pedagogy` | HSK sequencing, tones, hanzi acquisition, spaced repetition, learning outcomes |
-| `sc-design` | Flows, screen specs, design tokens, accessibility, CJK typography |
+| `sc-design` | Flows, screen specs, design tokens, accessibility, CJK typography *(Penpot retired as a design gate — reference-only; web UI uses Tailwind CSS v4 + shadcn/ui Radix + Lucide)* |
 | `sc-tech-lead` | Stack, data model, API contracts, offline/sync, ADRs, effort checks |
 | `sc-dev` | Implementation, tests, debugging |
 | `sc-qa` | Test plans, verification, edge-case hunting, ship calls |
