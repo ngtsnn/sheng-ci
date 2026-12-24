@@ -2,14 +2,11 @@
   "extends": "@sheng-ci/tsconfig/react-library.json",
   "compilerOptions": {
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "jsx": "preserve",
-    "allowJs": true,
-    "incremental": true,
-    "plugins": [{ "name": "next" }],
+    "types": ["vite/client", "vite-plugin-pwa/client", "vitest/globals"],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": ["src", "vite.config.ts"],
+  "exclude": ["node_modules", "dist"]
 }
