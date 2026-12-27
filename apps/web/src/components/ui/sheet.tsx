@@ -49,7 +49,10 @@ export const SheetContent = React.forwardRef<
         {!hideCloseButton ? (
           <DialogPrimitive.Close
             aria-label={closeLabel}
-            className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--sc-muted)] hover:bg-[var(--sc-bg-secondary)] hover:text-[var(--sc-fg)] cursor-pointer"
+            className={cn(
+              "absolute right-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--sc-muted)] hover:bg-[var(--sc-bg-secondary)] hover:text-[var(--sc-fg)] cursor-pointer",
+              side === "bottom" ? "top-4 lg:top-3" : "top-3",
+            )}
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </DialogPrimitive.Close>

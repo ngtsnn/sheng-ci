@@ -346,7 +346,7 @@ export function SearchPage({
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 py-4">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
       <h1 className="sr-only">{t("nav.search")}</h1>
       <div className="space-y-2">
         <SearchBar
@@ -366,7 +366,7 @@ export function SearchPage({
           <p
             role="status"
             aria-live="polite"
-            className="px-1 text-sm text-[var(--sc-muted)]"
+            className="text-sm text-[var(--sc-muted)]"
           >
             {t("search.minLengthLatin")}
           </p>
@@ -389,7 +389,7 @@ export function SearchPage({
             onClearAll={handleClearAllHistory}
           />
           {normalizedQuery.length === 0 && (
-            <p className="px-1 text-xs leading-relaxed text-[var(--sc-muted)]">
+            <p className="text-xs leading-relaxed text-[var(--sc-muted)]">
               {t("search.modeHint")}
             </p>
           )}
@@ -409,8 +409,8 @@ export function SearchPage({
       )}
 
       {eligible && status === "success" && (
-        <section aria-label={t("search.resultCount", { count: results.length })} className="space-y-2">
-          <div className="px-1 text-xs font-medium text-[var(--sc-muted)]">
+        <section aria-label={t("search.resultCount", { count: results.length })} className="space-y-2.5">
+          <div className="text-xs font-medium text-[var(--sc-muted)]">
             {t("search.resultCount", { count: results.length })}
           </div>
           <ul

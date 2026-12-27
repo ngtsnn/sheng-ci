@@ -57,6 +57,11 @@ function HomeRoute({
 
   const relatedReqIdRef = React.useRef(0);
   const relatedAbortRef = React.useRef<AbortController | null>(null);
+  const asideRef = React.useRef<HTMLElement | null>(null);
+
+  React.useEffect(() => {
+    asideRef.current?.scrollTo({ top: 0 });
+  }, [selectedEntry?.id]);
 
   const cancelRelatedRequest = React.useCallback(() => {
     relatedReqIdRef.current += 1;
@@ -126,7 +131,7 @@ function HomeRoute({
   const hasNext = currentIndex >= 0 && currentIndex < resultList.length - 1;
 
   return (
-    <div className="mx-auto flex w-full justify-center gap-6 px-4 py-4 lg:px-6">
+    <div className="mx-auto flex w-full justify-center gap-6 px-4 py-5 lg:px-6">
       <div className="w-full min-w-0 max-w-[680px]">
         <SearchPage
           selectedEntryId={isDesktop ? (selectedEntry?.id ?? null) : null}
@@ -136,8 +141,9 @@ function HomeRoute({
 
       {isDesktop && selectedEntry ? (
         <aside
+          ref={asideRef}
           aria-label={selectedEntry.simplified}
-          className="sticky top-4 hidden h-[calc(100dvh-2rem)] w-[400px] shrink-0 overflow-y-auto rounded-2xl border border-[var(--sc-border)] bg-[var(--sc-surface)] lg:block"
+          className="sticky top-5 hidden h-[calc(100dvh-2.5rem)] w-[400px] shrink-0 overflow-y-auto overscroll-contain rounded-2xl border border-[var(--sc-border)] bg-[var(--sc-surface)] p-5 pb-8 lg:block"
         >
           <WordDetail
             entry={selectedEntry}

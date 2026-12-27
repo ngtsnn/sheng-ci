@@ -58,7 +58,10 @@ export function SettingsPage() {
                   variant={active ? "default" : "secondary"}
                   aria-pressed={active}
                   onClick={() => setThemePreference(opt.value)}
-                  className={cn("w-full", active && "shadow-sm")}
+                  className={cn(
+                    "h-auto min-h-[44px] w-full flex-col gap-1 whitespace-normal px-2 py-2.5 text-center text-xs leading-tight sm:flex-row sm:gap-2 sm:px-3 sm:py-2 sm:text-sm",
+                    active && "shadow-sm",
+                  )}
                 >
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t(opt.labelKey)}</span>

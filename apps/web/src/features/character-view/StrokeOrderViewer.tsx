@@ -147,7 +147,7 @@ export function StrokeOrderViewer({
 
   return (
     <section className={cn("space-y-3", className)} data-stroke-mode={mode}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <h3 className="text-sm font-semibold text-[var(--sc-fg)]">
           {t("character.strokeOrderTitle")}
         </h3>

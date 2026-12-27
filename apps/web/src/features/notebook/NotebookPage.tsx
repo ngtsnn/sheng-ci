@@ -258,6 +258,8 @@ export function NotebookPage({ onSelectEntry }: NotebookPageProps) {
             aria-hidden="true"
           />
           <Input
+            id="notebook-filter"
+            name="filter"
             type="search"
             value={filterQuery}
             onChange={(event) => setFilterQuery(event.target.value)}

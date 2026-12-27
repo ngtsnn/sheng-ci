@@ -64,8 +64,8 @@ export function CreditsPage() {
         <Card>
           <ul className="divide-y divide-[var(--sc-separator)]">
             {OPEN_LICENCES.map((item) => (
-              <li key={item.id} className="space-y-1.5 p-4">
-                <div className="flex flex-wrap items-start justify-between gap-2">
+              <li key={item.id} className="space-y-2 p-4 sm:p-5">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-[var(--sc-fg)]">
                       {item.name}
@@ -79,7 +79,7 @@ export function CreditsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${t("attribution.openSourceLink")} - ${item.name}`}
-                    className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-xs font-medium text-[var(--sc-accent)] hover:bg-[var(--sc-bg-secondary)]"
+                    className="-ml-2 inline-flex min-h-[44px] shrink-0 items-center gap-1 self-start rounded-lg px-2 text-xs font-medium text-[var(--sc-accent)] hover:bg-[var(--sc-bg-secondary)] sm:-my-2 sm:-mr-2 sm:ml-0 sm:self-auto"
                   >
                     <span>{t("attribution.openSourceLink")}</span>
                     <ExternalLink

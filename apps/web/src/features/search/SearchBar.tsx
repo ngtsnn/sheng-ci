@@ -85,6 +85,8 @@ export function SearchBar({
         className="pointer-events-none absolute left-3.5 h-5 w-5 text-[var(--sc-muted)]"
       />
       <Input
+        id="dictionary-search-input"
+        name="q"
         ref={resolvedRef}
         type="search"
         enterKeyHint="search"
@@ -95,7 +97,10 @@ export function SearchBar({
         onKeyDown={handleInputKeyDown}
         placeholder={t("search.placeholder")}
         aria-label={t("search.placeholder")}
-        className="min-h-[48px] rounded-xl pl-11 pr-12 text-base [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+        className={cn(
+          "min-h-[48px] rounded-xl pl-11 text-base [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
+          value.length > 0 ? "pr-12" : "pr-3.5 sm:pr-12",
+        )}
       />
       {value.length > 0 ? (
         <Button

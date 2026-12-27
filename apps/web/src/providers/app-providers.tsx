@@ -81,6 +81,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    setSystemDark(mq.matches);
     const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
