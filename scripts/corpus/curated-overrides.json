@@ -1,0 +1,890 @@
+[
+  {
+    "simplified": "学生",
+    "traditional": "學生",
+    "pinyinToned": "xué shēng",
+    "pinyinNumbered": "xue2 sheng1",
+    "hanViet": "học sinh",
+    "hskLevel": 1,
+    "frequencyRank": 280,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "cognate",
+      "hanViet": "học sinh",
+      "summaryVi": "Trùng nghĩa trực tiếp với Hán-Việt \"học sinh\". Lưu ý: tiếng Trung dùng 学生 cho cả học sinh lẫn sinh viên (đại học gọi là 大学生).",
+      "summaryEn": "Direct cognate with Han-Viet \"hoc sinh\". In Chinese it covers both school pupils and university students (大学生).",
+      "examples": [
+        "学 (học) + 生 (sinh) -> học sinh / sinh viên"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "n",
+        "definitionVi": "học sinh; sinh viên",
+        "definitionEn": "student; schoolchild",
+        "example": {
+          "hanzi": "我是学生。",
+          "pinyin": "Wǒ shì xuéshēng.",
+          "translationVi": "Tôi là học sinh / sinh viên.",
+          "translationEn": "I am a student."
+        }
+      }
+    ],
+    "relatedIds": []
+  },
+  {
+    "simplified": "大家",
+    "traditional": "大家",
+    "pinyinToned": "dà jiā",
+    "pinyinNumbered": "da4 jia1",
+    "hanViet": "đại gia",
+    "hskLevel": 2,
+    "frequencyRank": 190,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "false_friend",
+      "hanViet": "đại gia",
+      "summaryVi": "Bẫy Hán-Việt: KHÔNG phải \"đại gia\" giàu có. Trong tiếng Trung hiện đại, 大家 nghĩa là \"mọi người\" (xưng hô số đông).",
+      "summaryEn": "False friend: does NOT mean a wealthy tycoon. In modern Chinese, 大家 means \"everyone\".",
+      "examples": [
+        "大 (đại) + 家 (gia) -> mọi người (!= đại gia)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "pron",
+        "definitionVi": "mọi người; tất cả mọi người",
+        "definitionEn": "everyone; everybody",
+        "example": {
+          "hanzi": "大家好！",
+          "pinyin": "Dàjiā hǎo!",
+          "translationVi": "Chào mọi người!",
+          "translationEn": "Hello everyone!"
+        }
+      }
+    ],
+    "relatedIds": [
+      "你好|你好|ni3 hao3"
+    ]
+  },
+  {
+    "simplified": "开",
+    "traditional": "開",
+    "pinyinToned": "kāi",
+    "pinyinNumbered": "kai1",
+    "hanViet": "khai",
+    "hskLevel": 1,
+    "frequencyRank": 120,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "khai",
+      "summaryVi": "Nghĩa gốc \"mở\", nhưng tiếng Trung dùng rộng hơn \"khai\": còn có nghĩa bật đèn, lái xe (开车), bắt đầu (开始), tổ chức họp (开会).",
+      "summaryEn": "Root morpheme \"khai\" (open). Used more broadly in Chinese: turn on, drive (开车), begin (开始), hold a meeting (开会).",
+      "examples": [
+        "开 (khai) -> mở, bật, lái, bắt đầu"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "mở; bật (điện/thiết bị); lái (xe); khởi đầu",
+        "definitionEn": "to open; to turn on; to drive; to start",
+        "example": {
+          "hanzi": "请开门。",
+          "pinyin": "Qǐng kāi mén.",
+          "translationVi": "Vui lòng mở cửa.",
+          "translationEn": "Please open the door."
+        }
+      }
+    ],
+    "relatedIds": [
+      "开始|開始|kai1 shi3",
+      "开心|開心|kai1 xin1",
+      "开车|開車|kai1 che1"
+    ]
+  },
+  {
+    "simplified": "开始",
+    "traditional": "開始",
+    "pinyinToned": "kāi shǐ",
+    "pinyinNumbered": "kai1 shi3",
+    "hanViet": "khai thủy",
+    "hskLevel": 2,
+    "frequencyRank": 210,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "khai thủy",
+      "summaryVi": "Liên hệ qua Hán-Việt \"khai thủy\" (mở đầu). Tiếng Việt ít nói \"khai thủy\", nhưng hai gốc 开 (khai = mở) + 始 (thủy = ban đầu) rất dễ nhớ.",
+      "summaryEn": "Morpheme compound: 开 (khai = open) + 始 (thủy = initial) -> to begin/start.",
+      "examples": [
+        "开 (khai) + 始 (thủy) -> bắt đầu"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "bắt đầu; mở đầu",
+        "definitionEn": "to begin; to start",
+        "example": {
+          "hanzi": "我们开始吧。",
+          "pinyin": "Wǒmen kāishǐ ba.",
+          "translationVi": "Chúng ta bắt đầu nhé.",
+          "translationEn": "Let's get started."
+        }
+      },
+      {
+        "order": 2,
+        "pos": "n",
+        "definitionVi": "sự bắt đầu; lúc đầu",
+        "definitionEn": "beginning; start"
+      }
+    ],
+    "relatedIds": [
+      "开|開|kai1",
+      "开心|開心|kai1 xin1",
+      "开车|開車|kai1 che1"
+    ]
+  },
+  {
+    "simplified": "开心",
+    "traditional": "開心",
+    "pinyinToned": "kāi xīn",
+    "pinyinNumbered": "kai1 xin1",
+    "hanViet": "khai tâm",
+    "hskLevel": 2,
+    "frequencyRank": 650,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "false_friend",
+      "hanViet": "khai tâm",
+      "summaryVi": "Không phải \"khai tâm\" kiểu giác ngộ hay \"mổ tim\". Trong giao tiếp hằng ngày, 开心 chỉ đơn giản là vui vẻ, hạnh phúc.",
+      "summaryEn": "False friend: not spiritual enlightenment. Literally \"open heart\", meaning happy or cheerful in daily speech.",
+      "examples": [
+        "开 (khai) + 心 (tâm) -> vui vẻ, hào hứng"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "adj",
+        "definitionVi": "vui vẻ; vui mừng; thoải mái",
+        "definitionEn": "happy; cheerful; delighted",
+        "example": {
+          "hanzi": "今天我很开心。",
+          "pinyin": "Jīntiān wǒ hěn kāixīn.",
+          "translationVi": "Hôm nay tôi rất vui.",
+          "translationEn": "I am very happy today."
+        }
+      }
+    ],
+    "relatedIds": [
+      "开|開|kai1",
+      "开始|開始|kai1 shi3",
+      "玩|玩|wan2"
+    ]
+  },
+  {
+    "simplified": "开车",
+    "traditional": "開車",
+    "pinyinToned": "kāi chē",
+    "pinyinNumbered": "kai1 che1",
+    "hanViet": "khai xa",
+    "hskLevel": 2,
+    "frequencyRank": 980,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "khai xa",
+      "summaryVi": "Nghĩa đen \"khai xa\" -> thực tế là \"lái xe\". Trong tiếng Trung, 开 đi với phương tiện (开车, 开飞机) luôn mang nghĩa điều khiển/lái.",
+      "summaryEn": "Morpheme compound: 开 (operate/drive) + 车 (xa = vehicle) -> to drive a car.",
+      "examples": [
+        "开 (khai) + 车 (xa) -> lái xe"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "lái xe (ô tô); khởi hành (xe)",
+        "definitionEn": "to drive a car; to depart (of a vehicle)",
+        "example": {
+          "hanzi": "他会开车。",
+          "pinyin": "Tā huì kāichē.",
+          "translationVi": "Anh ấy biết lái xe.",
+          "translationEn": "He knows how to drive."
+        }
+      }
+    ],
+    "relatedIds": [
+      "开|開|kai1",
+      "开始|開始|kai1 shi3",
+      "旅游|旅遊|lü3 you2"
+    ]
+  },
+  {
+    "simplified": "玩",
+    "traditional": "玩",
+    "pinyinToned": "wán",
+    "pinyinNumbered": "wan2",
+    "hanViet": "ngoạn",
+    "hskLevel": 1,
+    "frequencyRank": 430,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "ngoạn",
+      "summaryVi": "Chung gốc \"ngoạn\" (du ngoạn, thưởng ngoạn). Tiếng Việt dùng trong văn viết, còn tiếng Trung dùng 玩 rất thông dụng với nghĩa chơi, đi chơi.",
+      "summaryEn": "Bound morpheme in Vietnamese (du ngoạn, thưởng ngoạn), used every day in Chinese to mean play or have fun.",
+      "examples": [
+        "玩 (ngoạn) -> chơi, đi chơi, giải trí"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "chơi; đi chơi; vui chơi; nghịch",
+        "definitionEn": "to play; to have fun; to hang out",
+        "example": {
+          "hanzi": "我们一起去玩吧。",
+          "pinyin": "Wǒmen yìqǐ qù wán ba.",
+          "translationVi": "Chúng ta cùng đi chơi nhé.",
+          "translationEn": "Let's go hang out together."
+        }
+      }
+    ],
+    "relatedIds": [
+      "开心|開心|kai1 xin1",
+      "一起|一起|yi1 qi3",
+      "旅游|旅遊|lü3 you2"
+    ]
+  },
+  {
+    "simplified": "你好",
+    "traditional": "你好",
+    "pinyinToned": "nǐ hǎo",
+    "pinyinNumbered": "ni3 hao3",
+    "hanViet": "nễ hảo",
+    "hskLevel": 1,
+    "frequencyRank": 85,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "no_route",
+      "hanViet": "nễ hảo",
+      "summaryVi": "Học trực tiếp nghĩa \"xin chào\", không qua \"nễ hảo\". Biến điệu thanh 3+3: từ điển ghi nǐ hǎo nhưng khi nói đọc là \"ní hǎo\".",
+      "summaryEn": "Learn directly as \"hello\" rather than via Han-Viet \"nễ hảo\". Third-tone sandhi: spoken as \"ní hǎo\".",
+      "examples": [
+        "你 (nễ) + 好 (hảo) -> xin chào (đọc: ní hǎo)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "intj",
+        "definitionVi": "xin chào; chào bạn",
+        "definitionEn": "hello; hi",
+        "example": {
+          "hanzi": "你好，很高兴认识你。",
+          "pinyin": "Nǐ hǎo, hěn gāoxìng rènshi nǐ.",
+          "translationVi": "Xin chào, rất vui được quen biết bạn.",
+          "translationEn": "Hello, nice to meet you."
+        }
+      }
+    ],
+    "relatedIds": [
+      "大家|大家|da4 jia1"
+    ]
+  },
+  {
+    "simplified": "不是",
+    "traditional": "不是",
+    "pinyinToned": "bù shì",
+    "pinyinNumbered": "bu4 shi4",
+    "hanViet": "bất thị",
+    "hskLevel": 1,
+    "frequencyRank": 60,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "bất thị",
+      "summaryVi": "不 (bất = không) + 是 (thị = phải/là). Biến điệu 不: đứng trước thanh 4 (是 shì) nên đọc thực tế là \"bú shì\" (thanh 2 + thanh 4).",
+      "summaryEn": "不 (bất = not) + 是 (thị = be). Tone sandhi: before 4th-tone 是 (shì), 不 shifts to 2nd tone -> \"bú shì\".",
+      "examples": [
+        "不 (bất) + 是 (thị) -> không phải (đọc: bú shì)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "phr",
+        "definitionVi": "không phải; không đúng",
+        "definitionEn": "is not; no; not",
+        "example": {
+          "hanzi": "我不是老师。",
+          "pinyin": "Wǒ bú shì lǎoshī.",
+          "translationVi": "Tôi không phải là giáo viên.",
+          "translationEn": "I am not a teacher."
+        }
+      }
+    ],
+    "relatedIds": []
+  },
+  {
+    "simplified": "一起",
+    "traditional": "一起",
+    "pinyinToned": "yī qǐ",
+    "pinyinNumbered": "yi1 qi3",
+    "hanViet": "nhất khởi",
+    "hskLevel": 1,
+    "frequencyRank": 240,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "nhất khởi",
+      "summaryVi": "一 (nhất = một) + 起 (khởi = bắt đầu/dậy) -> cùng nhau. Biến điệu 一: đứng trước thanh 3 (起 qǐ) đổi từ thanh 1 sang thanh 4, đọc thực tế là \"yì qǐ\".",
+      "summaryEn": "一 (nhất = one) + 起 (khởi = rise/start) -> together. Tone sandhi: before 3rd-tone 起 (qǐ), 一 shifts from 1st to 4th tone -> \"yì qǐ\".",
+      "examples": [
+        "一 (nhất) + 起 (khởi) -> cùng nhau (đọc: yì qǐ)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "adv",
+        "definitionVi": "cùng nhau; cùng lúc; ở cùng một chỗ",
+        "definitionEn": "together; in the same place",
+        "example": {
+          "hanzi": "我们一起学中文。",
+          "pinyin": "Wǒmen yìqǐ xué Zhōngwén.",
+          "translationVi": "Chúng ta cùng nhau học tiếng Trung.",
+          "translationEn": "We learn Chinese together."
+        }
+      }
+    ],
+    "relatedIds": [
+      "一|一|yi1",
+      "玩|玩|wan2"
+    ]
+  },
+  {
+    "simplified": "一",
+    "traditional": "一",
+    "pinyinToned": "yī",
+    "pinyinNumbered": "yi1",
+    "hanViet": "nhất",
+    "hskLevel": 1,
+    "frequencyRank": 12,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "cognate",
+      "hanViet": "nhất",
+      "summaryVi": "Trùng nghĩa \"nhất\" (số 1). Biến điệu: đếm số đọc yī, nhưng đứng trước thanh 4 đọc yí (一个 yí gè), trước thanh 1/2/3 đọc yì (一起 yì qǐ, 一天 yì tiān).",
+      "summaryEn": "Direct cognate with Han-Viet \"nhất\" (one). Tone sandhi: yī when counting, yí before tone 4, yì before tones 1/2/3.",
+      "examples": [
+        "一 (nhất) -> một (一个 yí gè, 一起 yì qǐ)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "num",
+        "definitionVi": "một; số 1; cùng (nhau)",
+        "definitionEn": "one; single; a",
+        "example": {
+          "hanzi": "一、二、三。",
+          "pinyin": "Yī, èr, sān.",
+          "translationVi": "Một, hai, ba.",
+          "translationEn": "One, two, three."
+        }
+      }
+    ],
+    "relatedIds": [
+      "一起|一起|yi1 qi3"
+    ]
+  },
+  {
+    "simplified": "行",
+    "traditional": "行",
+    "pinyinToned": "xíng",
+    "pinyinNumbered": "xing2",
+    "hanViet": "hành",
+    "hskLevel": 2,
+    "frequencyRank": 150,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "hành",
+      "summaryVi": "Chữ đa âm: đọc xíng (hành) = đi lại / hành động / \"được, ổn\". Phân biệt rõ với 行 háng (hàng = hàng lối, ngành nghề, ngân hàng).",
+      "summaryEn": "Homograph pair: xíng (hành) means walk/act/OK. Keep separate from 行 háng (hàng = row/business/bank).",
+      "examples": [
+        "行 xíng (hành) != 行 háng (hàng)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "được; ổn; đi; tiến hành",
+        "definitionEn": "to walk; to go; OK; all right; capable",
+        "example": {
+          "hanzi": "行，没问题。",
+          "pinyin": "Xíng, méi wèntí.",
+          "translationVi": "Được, không vấn đề gì.",
+          "translationEn": "OK, no problem."
+        }
+      }
+    ],
+    "relatedIds": [
+      "行|行|hang2"
+    ]
+  },
+  {
+    "simplified": "行",
+    "traditional": "行",
+    "pinyinToned": "háng",
+    "pinyinNumbered": "hang2",
+    "hanViet": "hàng",
+    "hskLevel": 3,
+    "frequencyRank": 410,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "cognate",
+      "hanViet": "hàng",
+      "summaryVi": "Chữ đa âm: đọc háng (hàng) = hàng lối / ngành / ngân hàng (银行). Trùng sát nghĩa \"hàng\" trong tiếng Việt, khác hoàn toàn 行 xíng.",
+      "summaryEn": "Direct cognate: háng (hàng) means row/line/profession/bank (银行). Distinct from 行 xíng.",
+      "examples": [
+        "行 háng (hàng) != 行 xíng (hành)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "n",
+        "definitionVi": "hàng (ngang); ngành nghề; cửa hiệu; ngân hàng (trong 银行)",
+        "definitionEn": "row; line; profession; business firm",
+        "example": {
+          "hanzi": "我在银行工作。",
+          "pinyin": "Wǒ zài yínháng gōngzuò.",
+          "translationVi": "Tôi làm việc ở ngân hàng.",
+          "translationEn": "I work at a bank."
+        }
+      }
+    ],
+    "relatedIds": [
+      "行|行|xing2"
+    ]
+  },
+  {
+    "simplified": "长",
+    "traditional": "長",
+    "pinyinToned": "cháng",
+    "pinyinNumbered": "chang2",
+    "hanViet": "trường",
+    "hskLevel": 2,
+    "frequencyRank": 300,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "cognate",
+      "hanViet": "trường",
+      "summaryVi": "Chữ đa âm: đọc cháng (trường) = dài (như Vạn Lý Trường Thành 万里长城). Khác với 长 zhǎng (trưởng = lớn lên, trưởng nhóm).",
+      "summaryEn": "Direct cognate: cháng (trường) means long. Distinct from 长 zhǎng (trưởng = grow/chief).",
+      "examples": [
+        "长 cháng (trường) != 长 zhǎng (trưởng)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "adj",
+        "definitionVi": "dài; kéo dài",
+        "definitionEn": "long; length",
+        "example": {
+          "hanzi": "这条路很长。",
+          "pinyin": "Zhè tiáo lù hěn cháng.",
+          "translationVi": "Con đường này rất dài.",
+          "translationEn": "This road is very long."
+        }
+      }
+    ],
+    "relatedIds": [
+      "长|長|zhang3"
+    ]
+  },
+  {
+    "simplified": "长",
+    "traditional": "長",
+    "pinyinToned": "zhǎng",
+    "pinyinNumbered": "zhang3",
+    "hanViet": "trưởng",
+    "hskLevel": 3,
+    "frequencyRank": 340,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "cognate",
+      "hanViet": "trưởng",
+      "summaryVi": "Chữ đa âm: đọc zhǎng (trưởng) = lớn lên / người đứng đầu (trưởng thành, hiệu trưởng 校长). Khác với 长 cháng (trường = dài).",
+      "summaryEn": "Direct cognate: zhǎng (trưởng) means to grow or chief/head. Distinct from 长 cháng (trường = long).",
+      "examples": [
+        "长 zhǎng (trưởng) != 长 cháng (trường)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "lớn lên; mọc; phát triển",
+        "definitionEn": "to grow; to develop"
+      },
+      {
+        "order": 2,
+        "pos": "n",
+        "definitionVi": "người đứng đầu; trưởng (phòng/nhóm)",
+        "definitionEn": "chief; head; elder",
+        "example": {
+          "hanzi": "他长高了。",
+          "pinyin": "Tā zhǎng gāo le.",
+          "translationVi": "Anh ấy cao lên rồi.",
+          "translationEn": "He grew taller."
+        }
+      }
+    ],
+    "relatedIds": [
+      "长|長|chang2"
+    ]
+  },
+  {
+    "simplified": "干",
+    "traditional": "乾",
+    "traditionalVariants": [
+      "干"
+    ],
+    "pinyinToned": "gān",
+    "pinyinNumbered": "gan1",
+    "hanViet": "can",
+    "hskLevel": 3,
+    "frequencyRank": 520,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "can",
+      "summaryVi": "Đa âm + gộp phồn thể: chữ giản thể 干 gộp cả 乾 (gān = khô, sạch sẽ, ví dụ 干净) và 幹 (gàn = làm việc). Đừng nhầm với 干 gàn!",
+      "summaryEn": "Simplified 干 merges 乾 (gān = dry/clean) and 幹 (gàn = do/work). Separate entry from 干 gàn.",
+      "examples": [
+        "干/乾 gān (can/càn) != 干/幹 gàn (cán)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "adj",
+        "definitionVi": "khô; cạn; trống không",
+        "definitionEn": "dry; clean; empty",
+        "example": {
+          "hanzi": "衣服干了。",
+          "pinyin": "Yīfu gān le.",
+          "translationVi": "Quần áo khô rồi.",
+          "translationEn": "The clothes are dry."
+        }
+      }
+    ],
+    "relatedIds": [
+      "干|幹|gan4"
+    ]
+  },
+  {
+    "simplified": "干",
+    "traditional": "幹",
+    "traditionalVariants": [
+      "干"
+    ],
+    "pinyinToned": "gàn",
+    "pinyinNumbered": "gan4",
+    "hanViet": "cán",
+    "hskLevel": 3,
+    "frequencyRank": 480,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "cán",
+      "summaryVi": "Đa âm + gộp phồn thể: nghĩa gốc \"cán\" (thân cây, cán bộ 干部), nhưng trong khẩu ngữ 干 rất hay dùng để hỏi \"làm gì?\" (干什么?).",
+      "summaryEn": "Root \"cán\" (trunk, cadre 干部); in speech very commonly means \"to do\" (干什么?). Separate from 干 gān.",
+      "examples": [
+        "干/幹 gàn (cán) != 干/乾 gān (can/càn)"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "làm; làm việc",
+        "definitionEn": "to do; to work",
+        "example": {
+          "hanzi": "你在干什么？",
+          "pinyin": "Nǐ zài gàn shénme?",
+          "translationVi": "Bạn đang làm gì vậy?",
+          "translationEn": "What are you doing?"
+        }
+      },
+      {
+        "order": 2,
+        "pos": "n",
+        "definitionVi": "thân cây; nòng cốt; cán bộ",
+        "definitionEn": "trunk; main part; cadre"
+      }
+    ],
+    "relatedIds": [
+      "干|乾|gan1"
+    ]
+  },
+  {
+    "simplified": "女",
+    "traditional": "女",
+    "pinyinToned": "nǚ",
+    "pinyinNumbered": "nü3",
+    "hanViet": "nữ",
+    "hskLevel": 1,
+    "frequencyRank": 220,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "cognate",
+      "hanViet": "nữ",
+      "summaryVi": "Trùng nghĩa Hán-Việt \"nữ\". Chú ý nguyên âm ü khác hoàn toàn u: tròn môi giống \"u\" nhưng lưỡi đặt như \"i\"; gõ bàn phím pinyin dùng \"nv\".",
+      "summaryEn": "Direct cognate with Han-Viet \"nữ\" (female). Mind the rounded front vowel ü (type \"nv\" on pinyin keyboards).",
+      "examples": [
+        "女 (nữ) -> nữ, phụ nữ, con gái"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "adj",
+        "definitionVi": "nữ; nữ giới; con gái",
+        "definitionEn": "female; woman; girl",
+        "example": {
+          "hanzi": "她是女医生。",
+          "pinyin": "Tā shì nǚ yīshēng.",
+          "translationVi": "Cô ấy là bác sĩ nữ.",
+          "translationEn": "She is a female doctor."
+        }
+      }
+    ],
+    "relatedIds": []
+  },
+  {
+    "simplified": "旅游",
+    "traditional": "旅遊",
+    "pinyinToned": "lǚ yóu",
+    "pinyinNumbered": "lü3 you2",
+    "hanViet": "lữ du",
+    "hskLevel": 2,
+    "frequencyRank": 720,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "morpheme",
+      "hanViet": "lữ du",
+      "summaryVi": "Cùng gốc \"lữ\" (lữ hành) + \"du\" (du lịch). Trong tiếng Trung 旅游 là từ phổ biến nhất cho \"du lịch\"; chú ý âm lǚ (gõ phím \"lvyou\").",
+      "summaryEn": "Morpheme compound: 旅 (lữ = travel) + 游 (du = roam) -> to travel / tourism. Type \"lvyou\" on pinyin keyboards.",
+      "examples": [
+        "旅 (lữ) + 游 (du) -> du lịch"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "v",
+        "definitionVi": "du lịch; đi du lịch",
+        "definitionEn": "to travel; tourism; trip",
+        "example": {
+          "hanzi": "我想去越南旅游。",
+          "pinyin": "Wǒ xiǎng qù Yuènán lǚyóu.",
+          "translationVi": "Tôi muốn đi du lịch Việt Nam.",
+          "translationEn": "I want to travel to Vietnam."
+        }
+      }
+    ],
+    "relatedIds": [
+      "玩|玩|wan2",
+      "开车|開車|kai1 che1"
+    ]
+  },
+  {
+    "simplified": "绿",
+    "traditional": "綠",
+    "pinyinToned": "lǜ",
+    "pinyinNumbered": "lü4",
+    "hanViet": "lục",
+    "hskLevel": 2,
+    "frequencyRank": 890,
+    "isVerified": true,
+    "provenance": {
+      "source": "curated",
+      "license": "CC0 / Sheng Ci curated seed",
+      "machineGenerated": false,
+      "reviewedBy": "sheng-ci-seed",
+      "reviewedAt": "2026-12-23"
+    },
+    "verdict": {
+      "type": "cognate",
+      "hanViet": "lục",
+      "summaryVi": "Trùng nghĩa Hán-Việt \"lục\" (xanh lục, trà lục 绿茶). Thanh 4 trên ü viết là ǜ; gõ bàn phím pinyin dùng \"lv\".",
+      "summaryEn": "Direct cognate with Han-Viet \"lục\" (green, as in 绿茶 green tea). Fourth tone on ü is ǜ (type \"lv\").",
+      "examples": [
+        "绿 (lục) -> xanh lá cây"
+      ]
+    },
+    "senses": [
+      {
+        "order": 1,
+        "pos": "adj",
+        "definitionVi": "xanh lá cây; màu lục",
+        "definitionEn": "green",
+        "example": {
+          "hanzi": "我喜欢喝绿茶。",
+          "pinyin": "Wǒ xǐhuan hē lǜchá.",
+          "translationVi": "Tôi thích uống trà xanh.",
+          "translationEn": "I like drinking green tea."
+        }
+      }
+    ],
+    "relatedIds": []
+  }
+]

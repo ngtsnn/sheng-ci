@@ -9,7 +9,8 @@
     "./react": "./src/react.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "i18next": "^26.0.0",
@@ -30,6 +31,7 @@
     "i18next": "^26.4.0",
     "react": "19.2.3",
     "react-i18next": "^17.0.12",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
   }
 }

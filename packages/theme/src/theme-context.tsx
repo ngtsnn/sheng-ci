@@ -9,6 +9,8 @@ export const AppThemeContext = createContext<AppTheme>({
   radius: theme.radius,
   spacing: theme.spacing,
   typography: theme.typography,
+  cjkTypography: theme.cjkTypography,
+  sizing: theme.sizing,
 });
 
 export function AppThemeProvider({
@@ -22,6 +24,8 @@ export function AppThemeProvider({
         radius: theme.radius,
         spacing: theme.spacing,
         typography: theme.typography,
+        cjkTypography: theme.cjkTypography,
+        sizing: theme.sizing,
       }}
     >
       {children}
