@@ -6,6 +6,7 @@ import type { DictionaryEntry } from "@sheng-ci/dictionary-core";
 import { Button } from "@/components/ui/button";
 import { useDictionaryRepository } from "@/data/repository-context";
 import { AppShell } from "@/features/shell";
+import { CreditsPage } from "@/features/credits";
 import { SettingsPage } from "@/features/settings";
 import { SearchPage } from "@/features/search";
 import {
@@ -283,6 +284,7 @@ export function App() {
           path="/notebook"
           element={<NotebookRoute onOpenReport={handleOpenReport} />}
         />
+        <Route path="/credits" element={<CreditsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

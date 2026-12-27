@@ -9,8 +9,6 @@ import {
   type SearchResponse,
 } from "@sheng-ci/dictionary-core";
 
-export type DevNetworkSimulation = "normal" | "slow" | "offline" | "error";
-
 const entryById = new Map<string, DictionaryEntry>(
   DICTIONARY_FIXTURES.map((entry) => [entry.id, entry]),
 );
@@ -19,57 +17,21 @@ const charByGlyph = new Map<string, CharacterRecord>(
   CHARACTER_FIXTURES.map((record) => [record.char, record]),
 );
 
-function wait(ms: number, signal?: { aborted: boolean; addEventListener?: (t: "abort", l: () => void, o?: { once?: boolean }) => void; removeEventListener?: (t: "abort", l: () => void) => void }): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) {
-      reject(new DOMException("Aborted", "AbortError"));
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      signal?.removeEventListener?.("abort", onAbort);
-      resolve();
-    }, ms);
-    const onAbort = () => {
-      window.clearTimeout(timer);
-      reject(new DOMException("Aborted", "AbortError"));
-    };
-    signal?.addEventListener?.("abort", onAbort, { once: true });
-  });
+function throwIfAborted(signal?: AbortSignal): void {
+  if (signal?.aborted) {
+    throw new DOMException("Aborted", "AbortError");
+  }
 }
 
 export class LocalFixtureDictionaryRepository implements DictionaryRepository {
   readonly mode = "fixture" as const;
-  private simulation: DevNetworkSimulation = "normal";
-  private readonly submittedReports: Array<EntryReportPayload & { id: string; createdAt: string }> = [];
-
-  setSimulation(next: DevNetworkSimulation): void {
-    this.simulation = next;
-  }
-
-  getSimulation(): DevNetworkSimulation {
-    return this.simulation;
-  }
-
-  private async maybeSimulate(signal?: { aborted: boolean; addEventListener?: (t: "abort", l: () => void, o?: { once?: boolean }) => void; removeEventListener?: (t: "abort", l: () => void) => void }): Promise<void> {
-    if (this.simulation === "offline") {
-      throw new TypeError("Failed to fetch (simulated offline)");
-    }
-    if (this.simulation === "error") {
-      await wait(150, signal);
-      throw new Error("Simulated server error");
-    }
-    if (this.simulation === "slow") {
-      await wait(3200, signal);
-    } else {
-      await wait(40, signal);
-    }
-  }
+  private reportSeq = 0;
 
   async search(
     query: string,
     opts?: { limit?: number; signal?: AbortSignal },
   ): Promise<SearchResponse> {
-    await this.maybeSimulate(opts?.signal);
+    throwIfAborted(opts?.signal);
     return searchFixtures(query, DICTIONARY_FIXTURES, opts?.limit ?? 20);
   }
 
@@ -77,7 +39,7 @@ export class LocalFixtureDictionaryRepository implements DictionaryRepository {
     id: string,
     opts?: { signal?: AbortSignal },
   ): Promise<DictionaryEntry | null> {
-    await this.maybeSimulate(opts?.signal);
+    throwIfAborted(opts?.signal);
     return entryById.get(id) ?? null;
   }
 
@@ -86,7 +48,7 @@ export class LocalFixtureDictionaryRepository implements DictionaryRepository {
     opts?: { signal?: AbortSignal },
   ): Promise<DictionaryEntry[]> {
     if (ids.length === 0) return [];
-    await this.maybeSimulate(opts?.signal);
+    throwIfAborted(opts?.signal);
     const results: DictionaryEntry[] = [];
     for (const id of ids) {
       const found = entryById.get(id);
@@ -99,26 +61,17 @@ export class LocalFixtureDictionaryRepository implements DictionaryRepository {
     char: string,
     opts?: { signal?: AbortSignal },
   ): Promise<CharacterRecord | null> {
-    if (this.simulation === "offline") {
-      throw new TypeError("Failed to fetch (simulated offline)");
-    }
-    if (opts?.signal?.aborted) {
-      throw new DOMException("Aborted", "AbortError");
-    }
+    throwIfAborted(opts?.signal);
     return charByGlyph.get(char) ?? null;
   }
 
   async submitReport(
-    payload: EntryReportPayload,
+    _payload: EntryReportPayload,
     opts?: { signal?: AbortSignal },
   ): Promise<{ ok: boolean; id?: string }> {
-    await this.maybeSimulate(opts?.signal);
-    const id = `local-report-${Date.now()}-${this.submittedReports.length + 1}`;
-    this.submittedReports.push({
-      ...payload,
-      id,
-      createdAt: new Date().toISOString(),
-    });
+    throwIfAborted(opts?.signal);
+    this.reportSeq += 1;
+    const id = `local-report-${Date.now()}-${this.reportSeq}`;
     return { ok: true, id };
   }
 }

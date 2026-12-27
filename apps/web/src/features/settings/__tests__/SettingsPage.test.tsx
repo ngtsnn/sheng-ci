@@ -50,33 +50,25 @@ describe("SettingsPage", () => {
       screen.getByRole("heading", { name: "Settings" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Licenses & Open Data Sources" }),
+      screen.getByRole("heading", { name: "Appearance" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Language" }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Tiếng Việt" }));
     expect(screen.getByRole("heading", { name: "Cài đặt" })).toBeInTheDocument();
   });
 
-  it("displays all required D10 open data, font, and icon attributions", () => {
+  it("contains only user preferences (no data source or credits/licences)", () => {
     renderSettings();
 
-    const requiredTerms = [
-      /CC-CEDICT/i,
-      /CVDICT/i,
-      /Unihan/i,
-      /Arphic/i,
-      /SIL OFL/i,
-      /Lucide/i,
-    ];
-
-    for (const term of requiredTerms) {
-      expect(screen.getAllByText(term).length).toBeGreaterThan(0);
-    }
-
-    expect(screen.getAllByText(/CC BY-SA/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/LXGW WenKai SC/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Noto Serif SC/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/Noto Sans SC/i)).toBeInTheDocument();
-    expect(screen.getByText(/Inter/i)).toBeInTheDocument();
+    expect(screen.queryByText("Nguồn dữ liệu")).not.toBeInTheDocument();
+    expect(screen.queryByText("Dữ liệu mẫu cục bộ")).not.toBeInTheDocument();
+    expect(screen.queryByText("Supabase trực tuyến")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Giấy phép & Nguồn dữ liệu mở"),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/CC-CEDICT/i)).not.toBeInTheDocument();
   });
 });

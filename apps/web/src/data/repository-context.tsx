@@ -1,16 +1,10 @@
 import * as React from "react";
 import type { DictionaryRepository } from "@sheng-ci/dictionary-core";
-import {
-  LocalFixtureDictionaryRepository,
-  type DevNetworkSimulation,
-} from "./fixture-repository";
+import { LocalFixtureDictionaryRepository } from "./fixture-repository";
 import { SupabaseDictionaryRepository } from "./supabase-repository";
 
 export interface RepositoryContextValue {
   repository: DictionaryRepository;
-  mode: "supabase" | "fixture";
-  simulation: DevNetworkSimulation;
-  setSimulation: (next: DevNetworkSimulation) => void;
   debounceMs: number;
 }
 
@@ -48,28 +42,12 @@ export function RepositoryProvider({
   }
   const repository = injected ?? repoRef.current;
 
-  const [simulation, setSimulationState] =
-    React.useState<DevNetworkSimulation>("normal");
-
-  const setSimulation = React.useCallback(
-    (next: DevNetworkSimulation) => {
-      setSimulationState(next);
-      if (repository instanceof LocalFixtureDictionaryRepository) {
-        repository.setSimulation(next);
-      }
-    },
-    [repository],
-  );
-
   const value = React.useMemo<RepositoryContextValue>(
     () => ({
       repository,
-      mode: repository.mode,
-      simulation,
-      setSimulation,
       debounceMs: parseDebounce(),
     }),
-    [repository, simulation, setSimulation],
+    [repository],
   );
 
   return (

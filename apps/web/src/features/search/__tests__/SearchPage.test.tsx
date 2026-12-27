@@ -305,15 +305,16 @@ describe("SearchPage", () => {
     expect(window.localStorage.getItem(SEARCH_HISTORY_STORAGE_KEY)).toBeNull();
   });
 
-  it("renders fixture dev badge and simulation toggles in fixture mode", () => {
+  it("does not expose dev fixture badge or network simulation controls", () => {
     const fixtureRepo = new LocalFixtureDictionaryRepository();
     renderSearchPage({ repository: fixtureRepo });
 
-    expect(screen.getByText("Dữ liệu mẫu cục bộ")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Bình thường" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Chậm >2s" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ngoại tuyến" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Lỗi máy chủ" })).toBeInTheDocument();
+    expect(screen.queryByText("Dữ liệu mẫu cục bộ")).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Mô phỏng" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Bình thường" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Chậm >2s" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ngoại tuyến" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Lỗi máy chủ" })).not.toBeInTheDocument();
   });
 
   it("exposes an sr-only h1 heading and avoids duplicate RPC on Enter after results load", async () => {

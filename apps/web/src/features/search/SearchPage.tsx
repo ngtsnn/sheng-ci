@@ -8,10 +8,7 @@ import {
   type DictionaryEntry,
   type SearchResultItem,
 } from "@sheng-ci/dictionary-core";
-import { Badge } from "@/components/ui/badge";
 import { useDictionaryRepository } from "@/data/repository-context";
-import type { DevNetworkSimulation } from "@/data/fixture-repository";
-import { cn } from "@/lib/utils";
 import { FirstRunCard } from "./FirstRunCard";
 import {
   isFirstRunDismissed,
@@ -70,20 +67,6 @@ function isOfflineError(error: unknown): boolean {
   return false;
 }
 
-const SIMULATION_OPTIONS: Array<{
-  value: DevNetworkSimulation;
-  labelKey:
-    | "search.devNormal"
-    | "search.devSlow"
-    | "search.devOffline"
-    | "search.devError";
-}> = [
-  { value: "normal", labelKey: "search.devNormal" },
-  { value: "slow", labelKey: "search.devSlow" },
-  { value: "offline", labelKey: "search.devOffline" },
-  { value: "error", labelKey: "search.devError" },
-];
-
 export function SearchPage({
   selectedEntryId = null,
   onSelectEntry,
@@ -91,8 +74,7 @@ export function SearchPage({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { repository, mode, simulation, setSimulation, debounceMs } =
-    useDictionaryRepository();
+  const { repository, debounceMs } = useDictionaryRepository();
 
   const urlQuery = searchParams.get("q") ?? "";
   const [query, setQuery] = React.useState(urlQuery);
@@ -238,7 +220,6 @@ export function SearchPage({
     normalizedQuery,
     repository,
     retryToken,
-    simulation,
   ]);
 
   const recordHistory = React.useCallback((rawQuery: string) => {
@@ -389,39 +370,6 @@ export function SearchPage({
           >
             {t("search.minLengthLatin")}
           </p>
-        )}
-
-        {mode === "fixture" && (
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-            <Badge variant="neutral" className="text-[11px]">
-              {t("search.dataSourceFixtureBadge")}
-            </Badge>
-            <div
-              role="group"
-              aria-label={t("search.devSimulate")}
-              className="flex flex-wrap items-center gap-1"
-            >
-              {SIMULATION_OPTIONS.map((option) => {
-                const active = simulation === option.value;
-                return (
-                  <button
-                    key={option.value}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setSimulation(option.value)}
-                    className={cn(
-                      "min-h-[44px] min-w-[44px] rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-                      active
-                        ? "border-[var(--sc-accent)] bg-[var(--sc-accent)] text-[var(--sc-accent-fg)]"
-                        : "border-[var(--sc-border)] bg-transparent text-[var(--sc-muted)] hover:text-[var(--sc-fg)]",
-                    )}
-                  >
-                    {t(option.labelKey)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         )}
       </div>
 

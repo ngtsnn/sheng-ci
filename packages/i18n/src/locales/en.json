@@ -37,6 +37,7 @@
   "nav": {
     "search": "Search",
     "notebook": "Notebook",
+    "credits": "Credits",
     "settings": "Settings",
     "offlineBadge": "Offline",
     "onlineBadge": "Online",
@@ -70,14 +71,7 @@
       "vi_definition": "Vietnamese meaning match",
       "en_definition": "English meaning match"
     },
-    "unverifiedDotLabel": "Unverified",
-    "dataSourceFixtureBadge": "Local fixture data",
-    "dataSourceSupabaseBadge": "Supabase live",
-    "devSimulate": "Simulate",
-    "devNormal": "Normal",
-    "devSlow": "Slow >2s",
-    "devOffline": "Offline",
-    "devError": "Server error"
+    "unverifiedDotLabel": "Unverified"
   },
   "states": {
     "loading": "Searching...",
@@ -182,13 +176,16 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "themeSystem": "System",
-    "languageTitle": "Language",
-    "dataTitle": "Data source",
-    "dataModeSupabase": "Live Supabase connection",
-    "dataModeFixture": "Local fixture data",
-    "offlineNote": "In version 1.0, your Notebook and search history are stored locally in your browser (no sign-in required).",
+    "languageTitle": "Language"
+  },
+  "credits": {
+    "title": "Credits & Licenses",
+    "subtitle": "About Sheng Ci and the open datasets, fonts, and icons it builds on.",
     "aboutTitle": "About",
-    "aboutBody": "Sheng Ci is a free Chinese dictionary for Vietnamese learners, built for clarity, speed, and honesty about data verification."
+    "aboutBody": "Sheng Ci is a free Chinese dictionary for Vietnamese learners, built for clarity, speed, and honesty about data verification.",
+    "badgeFree": "Free forever",
+    "badgeAdFree": "Ad-free",
+    "badgeVietnameseFirst": "Built for Vietnamese learners"
   },
   "attribution": {
     "title": "Licenses & Open Data Sources",

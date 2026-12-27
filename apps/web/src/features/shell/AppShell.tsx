@@ -3,6 +3,7 @@ import { NavLink, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import {
   BookMarked,
+  Scale,
   Search,
   Settings,
   Wifi,
@@ -16,7 +17,7 @@ import { useOnlineStatus } from "./use-online-status";
 
 interface NavItemConfig {
   to: string;
-  labelKey: "nav.search" | "nav.notebook" | "nav.settings";
+  labelKey: "nav.search" | "nav.notebook" | "nav.credits" | "nav.settings";
   icon: typeof Search;
   isMatch: (pathname: string) => boolean;
   showCount?: boolean;
@@ -35,6 +36,12 @@ const NAV_ITEMS: NavItemConfig[] = [
     icon: BookMarked,
     isMatch: (pathname) => pathname.startsWith("/notebook"),
     showCount: true,
+  },
+  {
+    to: "/credits",
+    labelKey: "nav.credits",
+    icon: Scale,
+    isMatch: (pathname) => pathname.startsWith("/credits"),
   },
   {
     to: "/settings",
@@ -124,11 +131,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
                 <span className="hidden truncate lg:inline">{label}</span>
                 {count > 0 ? (
-                  <span
-                    className="ml-auto hidden rounded-full bg-[var(--sc-bg-secondary)] px-2 py-0.5 text-xs font-medium text-[var(--sc-fg)] lg:inline-flex"
-                    aria-label={t("notebook.countLabel", { count })}
-                  >
-                    {count > 99 ? "99+" : count}
+                  <span className="ml-auto hidden rounded-full bg-[var(--sc-bg-secondary)] px-2 py-0.5 text-xs font-medium text-[var(--sc-fg)] lg:inline-flex">
+                    <span aria-hidden="true">{count > 99 ? "99+" : count}</span>
+                    <span className="sr-only">
+                      {t("notebook.countLabel", { count })}
+                    </span>
                   </span>
                 ) : null}
               </NavLink>
@@ -211,7 +218,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         aria-label={navAriaLabel}
         className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-[var(--sc-border)] bg-[var(--sc-surface)]/95 backdrop-blur-sm md:hidden"
       >
-        <div className="grid grid-cols-3">
+        <div className="grid grid-cols-4">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = item.isMatch(pathname);
@@ -225,7 +232,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 end={item.to === "/"}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-[52px] flex-col items-center justify-center gap-0.5 px-2 py-1.5 text-xs font-medium transition-colors",
+                  "flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 px-2 py-1.5 text-xs font-medium transition-colors",
                   active
                     ? "text-[var(--sc-accent)]"
                     : "text-[var(--sc-muted)] hover:text-[var(--sc-fg)]",
@@ -234,15 +241,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="relative inline-flex items-center justify-center">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                   {count > 0 ? (
-                    <span
-                      aria-label={t("notebook.countLabel", { count })}
-                      className="absolute -right-2.5 -top-1.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--sc-accent)] px-1 text-[10px] font-semibold leading-[16px] text-[var(--sc-accent-fg)]"
-                    >
-                      {count > 99 ? "99+" : count}
+                    <span className="absolute -right-2.5 -top-1.5 inline-flex min-w-[18px] items-center justify-center rounded-full bg-[var(--sc-accent)] px-1 text-[10px] font-semibold leading-[16px] text-[var(--sc-accent-fg)]">
+                      <span aria-hidden="true">{count > 99 ? "99+" : count}</span>
+                      <span className="sr-only">
+                        {t("notebook.countLabel", { count })}
+                      </span>
                     </span>
                   ) : null}
                 </span>
-                <span className="truncate">{label}</span>
+                <span className="max-w-full truncate">{label}</span>
               </NavLink>
             );
           })}

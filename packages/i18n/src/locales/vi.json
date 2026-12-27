@@ -37,6 +37,7 @@
   "nav": {
     "search": "Tra từ",
     "notebook": "Sổ tay",
+    "credits": "Ghi công",
     "settings": "Cài đặt",
     "offlineBadge": "Ngoại tuyến",
     "onlineBadge": "Trực tuyến",
@@ -70,14 +71,7 @@
       "vi_definition": "Khớp nghĩa tiếng Việt",
       "en_definition": "Khớp nghĩa tiếng Anh"
     },
-    "unverifiedDotLabel": "Chưa kiểm duyệt",
-    "dataSourceFixtureBadge": "Dữ liệu mẫu cục bộ",
-    "dataSourceSupabaseBadge": "Supabase trực tuyến",
-    "devSimulate": "Mô phỏng",
-    "devNormal": "Bình thường",
-    "devSlow": "Chậm >2s",
-    "devOffline": "Ngoại tuyến",
-    "devError": "Lỗi máy chủ"
+    "unverifiedDotLabel": "Chưa kiểm duyệt"
   },
   "states": {
     "loading": "Đang tìm từ...",
@@ -182,13 +176,16 @@
     "themeLight": "Sáng",
     "themeDark": "Tối",
     "themeSystem": "Theo hệ thống",
-    "languageTitle": "Ngôn ngữ",
-    "dataTitle": "Nguồn dữ liệu",
-    "dataModeSupabase": "Kết nối Supabase trực tuyến",
-    "dataModeFixture": "Dùng dữ liệu mẫu cục bộ",
-    "offlineNote": "Trong phiên bản 1.0, Sổ tay và lịch sử tìm kiếm được lưu trực tiếp trên trình duyệt của bạn (không cần đăng nhập).",
+    "languageTitle": "Ngôn ngữ"
+  },
+  "credits": {
+    "title": "Ghi công & Giấy phép",
+    "subtitle": "Thông tin về Sheng Ci và các nguồn dữ liệu, phông chữ, biểu tượng mở được sử dụng.",
     "aboutTitle": "Giới thiệu",
-    "aboutBody": "Sheng Ci là từ điển tiếng Trung miễn phí dành cho người Việt, ưu tiên trải nghiệm rõ ràng, tốc độ nhanh và trung thực về mức độ kiểm duyệt dữ liệu."
+    "aboutBody": "Sheng Ci là từ điển tiếng Trung miễn phí dành cho người Việt, ưu tiên trải nghiệm rõ ràng, tốc độ nhanh và trung thực về mức độ kiểm duyệt dữ liệu.",
+    "badgeFree": "Miễn phí mãi mãi",
+    "badgeAdFree": "Không quảng cáo",
+    "badgeVietnameseFirst": "Dành cho người Việt"
   },
   "attribution": {
     "title": "Giấy phép & Nguồn dữ liệu mở",
